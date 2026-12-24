@@ -1,1 +1,119 @@
-# RAG_HR_ASSISTANT
+# RAG HR Assistant
+
+A **learning project**: build a Retrieval-Augmented Generation (RAG) assistant that answers questions about a fictional company's HR documents (PDFs and Excel files), going from raw data exploration all the way to a production-ready application.
+
+> **Current stage: documentation only.** This repository contains the architecture, plan and folder structure. No application code exists yet. Code is added step by step, when the project owner asks for it.
+
+---
+
+## 1. Purpose
+
+Goals:
+
+1. **Learn RAG end to end**: parsing, chunking, embeddings, vector search, answer generation, evaluation, serving, operating.
+2. **Build something real**: an HR assistant that answers questions such as *"How many vacation days do new employees get?"* with **citations** to the source documents.
+3. **Practice good engineering**: tests, evaluation, monitoring, security, deployment.
+
+Non-goals (for now): a front-end UI, multi-tenant support, real employee data, fine-tuning models.
+
+## 2. The data
+
+The data comes from an open-source project of fictional HR documents. It lives in [`knowledge_base/`](knowledge_base/) (read-only source of truth):
+
+| Folder | Files |
+|---|---|
+| `compensation_benefits/` | `04_compensation_and_benefits.pdf`, `06_headcount_salary_report_2024.xlsx` |
+| `onboarding_people_ops/` | `01_employee_handbook.pdf`, `03_onboarding_guide.pdf` |
+| `performance_management/` | `02_performance_review_guide.pdf`, `07_performance_dashboard_2024.xlsx` |
+| `recruitment_talent/` | `05_recruitment_and_hiring_policy.pdf` |
+
+5 PDFs (prose policies) and 2 spreadsheets (tabular numbers). They need **different handling**, which is one of the main lessons of the project. See [docs/DATA_OVERVIEW.md](docs/DATA_OVERVIEW.md).
+
+## 3. Planned architecture (summary)
+
+```
+ knowledge_base/ (PDF, XLSX)
+        │
+        ▼
+ [Parse] → [Clean] → [Chunk + metadata] → [Embed via OpenRouter]
+                                                  │
+                                                  ▼
+                                   PostgreSQL + pgvector  (vector store)
+                                                  ▲
+ User question → FastAPI → [Retrieve top-k chunks]┘
+                               │
+                               ▼
+              [LangChain prompt + LLM via OpenRouter]
+                               │
+                               ▼
+                 Answer + citations (JSON response)
+```
+
+There are two flows: an **offline ingestion pipeline** (run when documents change) and an **online query path** (run on every question). Details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## 4. Planned technology stack
+
+| Concern | Choice |
+|---|---|
+| Language | Python 3.11+ |
+| RAG orchestration | LangChain |
+| API | FastAPI (+ Uvicorn) |
+| Vector store | PostgreSQL + pgvector |
+| LLM & embeddings | OpenRouter API |
+| Testing / quality | pytest, Ruff |
+| Packaging / deploy | Docker, docker-compose, CI |
+
+Exact libraries and model names are decided later, each recorded in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## 5. Prerequisites
+
+To follow along you will need:
+
+- Python 3.11 or newer
+- Git
+- Docker Desktop (for PostgreSQL + pgvector, from phase 5)
+- An OpenRouter account and API key (from phase 4)
+- A code editor (VS Code recommended) and optionally Jupyter
+- Basic Python knowledge; no prior RAG knowledge needed
+
+Setup steps are in [docs/SETUP.md](docs/SETUP.md) (to be completed as the project progresses). Secrets go in a local `.env` file (template: [`.env.example`](.env.example)), never in git.
+
+## 6. Repository map
+
+| Path | Purpose |
+|---|---|
+| `README.md` | This overview. |
+| `AGENTS.md` | Rules for AI coding agents working here. |
+| [`docs/`](docs/) | All documentation: [ROADMAP](docs/ROADMAP.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_OVERVIEW](docs/DATA_OVERVIEW.md), [GLOSSARY](docs/GLOSSARY.md), [SETUP](docs/SETUP.md), [DECISIONS](docs/DECISIONS.md), [LEARNING_LOG](docs/LEARNING_LOG.md), [SECURITY](docs/SECURITY.md). |
+| [`knowledge_base/`](knowledge_base/) | The raw PDF/Excel source documents. **Never modified.** |
+| [`data/`](data/) | Generated data: `interim/` (parsed), `processed/` (cleaned + chunks), `samples/` (small committed examples). |
+| [`notebooks/`](notebooks/) | Exploration and learning experiments. |
+| [`src/hr_assistant/`](src/hr_assistant/) | The future application package, one sub-folder per pipeline stage (`ingestion`, `parsing`, `cleaning`, `chunking`, `embeddings`, `vectorstore`, `retrieval`, `generation`, `evaluation`, `api`, `core`). |
+| [`tests/`](tests/) | `unit/` and `integration/` tests. |
+| [`evaluation/`](evaluation/) | Question datasets and evaluation run results. |
+| [`scripts/`](scripts/) | Small command-line helpers. |
+| [`config/`](config/) | Non-secret configuration. |
+| [`deploy/`](deploy/) | Docker, CI and monitoring setup. |
+
+Every empty directory has its own `README.md` explaining what will go there.
+
+## 7. How the project will evolve
+
+The journey is split into 11 phases (full detail in [docs/ROADMAP.md](docs/ROADMAP.md)):
+
+0. Foundations → 1. Data inspection → 2. Parsing & cleaning → 3. Chunking → 4. Embeddings → 5. pgvector storage → 6. Retrieval & generation → 7. Evaluation → 8. FastAPI → 9. Testing, monitoring, security → 10. Production deployment.
+
+Rules of the game:
+
+- **Documentation first**, then small, explained code increments.
+- **One phase at a time**; each ends with something you can run and understand.
+- **Measure before optimizing**: evaluation (phase 7) guides later improvements.
+- Notebooks for discovery, `src/` for code that is kept.
+
+## 8. Working with AI coding agents
+
+Read [AGENTS.md](AGENTS.md). In short: agents must not write application code until asked, and must explain what they do in a beginner-friendly way.
+
+## 9. License
+
+See [LICENSE](LICENSE). The sample HR data originates from a separate open-source project; check its license before redistributing.

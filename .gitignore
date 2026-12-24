@@ -1,0 +1,31 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Generated data (regenerable from knowledge_base/)
+data/interim/*
+data/processed/*
+!data/interim/README.md
+!data/processed/README.md
+
+# Generated evaluation output
+evaluation/results/*
+!evaluation/results/README.md
+
+# Database / OS / IDE
+pgdata/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
