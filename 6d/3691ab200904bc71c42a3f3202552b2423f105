@@ -1,0 +1,42 @@
+docs/GLOSSARY.md
+  s_c86767a31ada1c::t_d2ad028dbc9caf 34-41
+docs/LEARNING_LOG.md
+  s_c86767a31ada1c::t_d2ad028dbc9caf 15-19
+tests/unit/test_project_setup.py
+  s_c86767a31ada1c::t_19e4b27efb3944 1-26
+docs/ROADMAP.md
+  s_c86767a31ada1c::t_d2ad028dbc9caf 7
+scripts/README.md
+  s_c86767a31ada1c::t_d2ad028dbc9caf 3,5-7
+docs/SETUP.md
+  s_c86767a31ada1c::t_d34379886a10d9 3,7,9-12,14,16-48,52-61
+scripts/hello_openrouter.py
+  s_c86767a31ada1c::t_0069d46f840222 1-55
+docs/DECISIONS.md
+  s_c86767a31ada1c::t_426b1bcf657ac1 22-27
+pyproject.toml
+  s_c86767a31ada1c::t_a3a5dbbf8d41b5 1-21
+uv.lock
+  s_c86767a31ada1c::t_5df5eb35147a76 1-527
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6d3691ab200904bc71c42a3f3202552b2423f105",
+  "prompts": {},
+  "humans": {
+    "h_112a1239c55557": {
+      "author": "Abdelhadi Habchi <abdelhadi.habchi@eutelsat.com>"
+    }
+  },
+  "sessions": {
+    "s_c86767a31ada1c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3e18d47-98ee-466a-b789-55a33c08f76c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Abdelhadi Habchi <abdelhadi.habchi@eutelsat.com>"
+    }
+  }
+}
