@@ -25,8 +25,14 @@ Decision: Use `uv` with `pyproject.toml` + `uv.lock`. The virtual environment is
 Alternatives considered: pip + requirements.txt (no lockfile by default), poetry (heavier). Venv outside OneDrive (avoids sync issues) was also considered.
 Consequences: Exact versions are pinned in `uv.lock` (committed). OneDrive may sync `.venv/`; if it causes slowness or errors, exclude the folder from sync or move the venv outside OneDrive via `UV_PROJECT_ENVIRONMENT`.
 
+## D-004: Start simple, treat all sources as text chunks (2026-12-28) · Status: accepted (to be re-evaluated in Phase 7)
+Context: Phase 1 inspection found 5 clean 2-page text PDFs with key facts in tables, and 2 Excel files with formulas that have no saved values, an empty department average salary column and a mismatch between two sheets.
+Decision: PDFs are chunked by heading with tables kept whole. Excel rows are converted to short sentences (sheet title + column names + values), one chunk per row or small group. Derived values (totals, percentages) are computed in Python, never read from stored formula cells; missing data is never invented. Chunks from salary and employee-score data are tagged sensitive in metadata.
+Alternatives considered: pre-computed summaries per sheet; answering Excel questions with structured queries (SQL/pandas); a table-aware PDF loader for all tables.
+Consequences: Aggregate Excel questions (for example average, highest) will likely be weak at first. Measure with questions Q21-Q24 (see `evaluation/datasets/questions_draft.md`) in Phase 7, then reconsider structured queries. Library choices (PDF loader, Excel reader) are made in Phase 2.
+
 ## Pending decisions
-- Excel handling strategy (Phases 1-2)
+- Excel handling strategy: initial choice made in D-004; re-evaluate in Phase 7
 - PDF parsing library (Phase 2)
 - Chunking parameters (Phase 3)
 - Embedding and chat models (Phases 4, 6)

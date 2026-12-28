@@ -1,5 +1,7 @@
 # evaluation/datasets
 
-Question/expected-answer sets used to measure quality (hand-written, small and versioned). Planned for phase 7.
+Question/expected-answer sets used to measure quality (hand-written, small and versioned). Used for evaluation in phase 7.
 
-> Status: placeholder. Nothing is implemented here yet.
+| File | Purpose |
+|---|---|
+| `questions_draft.md` | Phase 1 draft: 30 questions with expected answer, source file and type. To be reviewed and later turned into a machine-readable dataset. |

@@ -5,7 +5,7 @@ The journey from raw PDF/Excel files to a production RAG service. Each phase has
 | # | Phase | Status |
 |---|---|---|
 | 0 | Foundations and project setup | ✅ |
-| 1 | Data inspection | ⬜ |
+| 1 | Data inspection | ✅ |
 | 2 | Document parsing and cleaning | ⬜ |
 | 3 | Chunking | ⬜ |
 | 4 | Embeddings | ⬜ |
