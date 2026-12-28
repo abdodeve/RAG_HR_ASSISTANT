@@ -1,0 +1,129 @@
+src/hr_assistant/evaluation/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+evaluation/results/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+data/processed/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+src/hr_assistant/cleaning/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+docs/DATA_OVERVIEW.md
+  s_01fdd6b6b02b49::t_ba68e2e8f1d997 1-32
+docs/LEARNING_LOG.md
+  s_01fdd6b6b02b49::t_ba68e2e8f1d997 1-15
+knowledge_base/recruitment_talent/05_recruitment_and_hiring_policy.pdf
+  s_01fdd6b6b02b49::t_73f6cf21f6871a 1-73,88,96
+  s_01fdd6b6b02b49::t_cbdfa9ce1cdaf6 74-76,85-87
+  s_01fdd6b6b02b49::t_2b4fa548cda1ad 89-91,93-95
+  s_01fdd6b6b02b49::t_107e13c1e4cb04 97-99
+  s_01fdd6b6b02b49::t_763eb41ddbb693 77-84,92
+knowledge_base/onboarding_people_ops/01_employee_handbook.pdf
+  s_01fdd6b6b02b49::t_74bc5ea6070aae 1-70,72,88,96
+  s_01fdd6b6b02b49::t_fc27dd4b67d2e7 71
+  s_01fdd6b6b02b49::t_a4b9d4b3ac18e8 73-75,85-87
+  s_01fdd6b6b02b49::t_f1d675b0f621e5 89-91,93-95
+  s_01fdd6b6b02b49::t_b6ab6b7e692f38 97-99
+  s_01fdd6b6b02b49::t_e47e28af318b80 76-84,92
+src/hr_assistant/chunking/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+README.md
+  s_01fdd6b6b02b49::t_46b6163008baec 1-119
+deploy/docker/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+src/hr_assistant/vectorstore/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+scripts/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+knowledge_base/compensation_benefits/04_compensation_and_benefits.pdf
+  s_01fdd6b6b02b49::t_236fd6f4abd364 1-62,64-65,67,82,90
+  s_01fdd6b6b02b49::t_ba99391a612c40 63
+  s_01fdd6b6b02b49::t_3c2fcfdeaaef2c 66
+  s_01fdd6b6b02b49::t_11def279a25cfb 68-70,79-81
+  s_01fdd6b6b02b49::t_477b00eeea74e3 83-85,87-89
+  s_01fdd6b6b02b49::t_e877c6bae64d21 91-93
+  s_01fdd6b6b02b49::t_dda3d146c87aaf 71-78,86
+knowledge_base/onboarding_people_ops/03_onboarding_guide.pdf
+  s_01fdd6b6b02b49::t_088bdf9d0e6c2f 1-67,69-70,72,88,96
+  s_01fdd6b6b02b49::t_a0b0cb0253f27d 68
+  s_01fdd6b6b02b49::t_c2a3f881142057 71
+  s_01fdd6b6b02b49::t_3cc171996d8eb3 73-75,85-87
+  s_01fdd6b6b02b49::t_10dadade44190e 89-91,93-95
+  s_01fdd6b6b02b49::t_fa0a8be7815b0a 97-99
+  s_01fdd6b6b02b49::t_7a78382310833e 76-84,92
+src/hr_assistant/api/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+data/interim/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+deploy/monitoring/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+src/hr_assistant/parsing/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+src/hr_assistant/ingestion/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+src/hr_assistant/embeddings/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+docs/ARCHITECTURE.md
+  s_01fdd6b6b02b49::t_dfd8e044d05c02 1-92
+tests/integration/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+knowledge_base/performance_management/02_performance_review_guide.pdf
+  s_01fdd6b6b02b49::t_81b239fa21a821 1-65,67,69-70,72,88,96
+  s_01fdd6b6b02b49::t_01a00c89d8566c 66
+  s_01fdd6b6b02b49::t_cf0bb4bf3b0729 68
+  s_01fdd6b6b02b49::t_9a8ce85ef99362 71
+  s_01fdd6b6b02b49::t_c8a48719551242 73-75,85-87
+  s_01fdd6b6b02b49::t_cc477bb4a59910 89-91,93-95
+  s_01fdd6b6b02b49::t_a36efa35541ef6 97-99
+  s_01fdd6b6b02b49::t_b8e8f6894a2ef7 76-84,92
+src/hr_assistant/generation/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+docs/diagrams/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+src/hr_assistant/retrieval/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+data/samples/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+evaluation/datasets/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+deploy/ci/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+docs/DECISIONS.md
+  s_01fdd6b6b02b49::t_ba68e2e8f1d997 1-29
+AGENTS.md
+  s_01fdd6b6b02b49::t_11f0be10e09386 1-83
+.env.example
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-13
+config/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+notebooks/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+tests/unit/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+docs/SECURITY.md
+  s_01fdd6b6b02b49::t_ba68e2e8f1d997 1-18
+.gitignore
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-31
+docs/ROADMAP.md
+  s_01fdd6b6b02b49::t_c2d211d95b8ac9 1-177
+src/hr_assistant/core/README.md
+  s_01fdd6b6b02b49::t_3c4c9d34e7499c 1-5
+docs/SETUP.md
+  s_01fdd6b6b02b49::t_ba68e2e8f1d997 1-24
+docs/GLOSSARY.md
+  s_01fdd6b6b02b49::t_ba68e2e8f1d997 1-33
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c86e80f6d5f8dd9b86e84498a50c9db1e406e5bd",
+  "prompts": {},
+  "sessions": {
+    "s_01fdd6b6b02b49": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c37cd66b-e086-488e-9212-8bfc2cb5e599",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Abdelhadi Habchi <abdelhadi.habchi@eutelsat.com>"
+    }
+  }
+}
