@@ -1,0 +1,21 @@
+[project]
+name = "hr-assistant"
+version = "0.1.0"
+description = "Learning project: RAG assistant over fictional HR documents"
+requires-python = ">=3.11"
+dependencies = [
+    "openai",          # OpenRouter is OpenAI-compatible, so we use this client for the hello call
+    "python-dotenv",   # loads secrets from the .env file
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

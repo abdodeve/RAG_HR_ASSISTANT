@@ -1,24 +1,61 @@
 # Setup
 
-> Placeholder. Completed during **Phase 0**. Do not treat the list below as final instructions.
+Verified on Windows 11 (PowerShell) during Phase 0.
 
 ## Tools to install
 
-1. Python 3.11+
+1. Python 3.11+ (tested with 3.13)
 2. Git
-3. Docker Desktop (needed from Phase 5)
-4. VS Code (or another editor); optionally Jupyter
-5. An OpenRouter account and API key
+3. [uv](https://docs.astral.sh/uv/) (dependency and virtual-environment manager, see D-003 in DECISIONS.md)
+4. Docker Desktop (needed from Phase 5)
+5. VS Code (or another editor); optionally Jupyter
+6. An [OpenRouter](https://openrouter.ai) account and API key
 
-## Planned steps (to be written and verified in Phase 0)
+## Steps
 
-1. Clone the repository.
-2. Create and activate a virtual environment.
-3. Install dependencies (tool and file chosen in Phase 0; see DECISIONS.md).
-4. Copy `.env.example` to `.env` and fill in your values. Never commit `.env`.
-5. Start PostgreSQL + pgvector with docker-compose (Phase 5).
-6. Run the tests.
+1. Clone the repository and `cd` into it.
+2. Install dependencies. This creates `.venv/` and installs the exact versions pinned in `uv.lock`:
+   ```
+   uv sync
+   ```
+3. Create your secrets file and fill it in. Never commit `.env`:
+   ```
+   cp .env.example .env        # PowerShell: Copy-Item .env.example .env
+   ```
+   Set `OPENROUTER_API_KEY`. For the smoke test, also set `CHAT_MODEL` and `EMBEDDING_MODEL`
+   (for example `deepseek/deepseek-v4.1-flash-1214` and `cohere/embed-multilingual-v3.0`;
+   an embedding model must be a real *embedding* model, not a chat model).
+   If left empty, `scripts/hello_openrouter.py` falls back to cheap defaults.
+4. Check that OpenRouter works (one chat call and one embeddings call):
+   ```
+   uv run python scripts/hello_openrouter.py
+   ```
+   Expected: `OK: both calls worked.`
+5. Run the tests and the linter:
+   ```
+   uv run pytest
+   uv run ruff check .
+   uv run ruff format --check .
+   ```
+6. Start PostgreSQL + pgvector with docker-compose (Phase 5, not yet available).
+
+## Adding a dependency
+
+```
+uv add <package>          # runtime dependency
+uv add --dev <package>    # development-only (tests, linting)
+```
+Commit both `pyproject.toml` and `uv.lock`.
 
 ## Windows notes
 
-The project is developed on Windows. Prefer forward-slash-safe paths in code (`pathlib`), and note that the repository sits inside a OneDrive folder; consider whether OneDrive syncing of `.venv/` and database volumes is a problem (see DECISIONS.md when decided).
+- Prefer `pathlib` in code for paths.
+- The repository sits inside a OneDrive folder, and `.venv/` contains thousands of small files.
+  If OneDrive sync becomes slow or reports errors, exclude `.venv/` from sync, or move the
+  venv elsewhere by setting the `UV_PROJECT_ENVIRONMENT` environment variable (see D-003).
+
+## Troubleshooting
+
+- `400 ... model ... does not exist`: the model ID in `.env` is wrong. IDs must match
+  OpenRouter exactly; list them at https://openrouter.ai/models.
+- `401`: the API key is wrong or missing from `.env`.

@@ -19,8 +19,13 @@ Consequences: Must verify OpenRouter embedding model availability in Phase 4.
 ## D-002: Documentation-first start (2026-12-24) · Status: accepted
 Decision: Only architecture and docs are created initially; no application code until requested. See AGENTS.md.
 
+## D-003: Dependency tool = uv, venv inside repo (2026-12-28) · Status: accepted
+Context: Phase 0 needs a reproducible way to install pinned dependencies. Repo lives in OneDrive on Windows.
+Decision: Use `uv` with `pyproject.toml` + `uv.lock`. The virtual environment is `.venv/` in the repo root (gitignored).
+Alternatives considered: pip + requirements.txt (no lockfile by default), poetry (heavier). Venv outside OneDrive (avoids sync issues) was also considered.
+Consequences: Exact versions are pinned in `uv.lock` (committed). OneDrive may sync `.venv/`; if it causes slowness or errors, exclude the folder from sync or move the venv outside OneDrive via `UV_PROJECT_ENVIRONMENT`.
+
 ## Pending decisions
-- Dependency/packaging tool (Phase 0)
 - Excel handling strategy (Phases 1-2)
 - PDF parsing library (Phase 2)
 - Chunking parameters (Phase 3)

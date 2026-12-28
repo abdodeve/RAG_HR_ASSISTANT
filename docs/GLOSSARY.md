@@ -31,3 +31,11 @@ Plain-language definitions. Add new terms as they appear.
 | **OpenRouter** | A service giving one API for many LLM providers. |
 | **FastAPI** | Python web framework for building APIs. |
 | **LangChain** | Python library of building blocks for LLM applications. |
+| **Virtual environment (venv)** | A private folder of Python packages for one project, so projects don't conflict. |
+| **Lockfile (`uv.lock`)** | File recording the exact version of every installed package, for reproducible installs. |
+| **`.env` file** | Local, uncommitted file holding secrets (API keys) and settings, loaded into environment variables. |
+| **Embedding dimension** | Length of the vector an embedding model returns (1024 for `cohere/embed-multilingual-v3.0`); the pgvector column must match it. |
+| **Smoke test** | A minimal check that the basics work (here: one chat call and one embeddings call). |
+| **Ruff** | Fast Python linter/formatter that catches errors and enforces consistent style. |
+| **pytest** | Python test runner. |
+| **uv** | Tool that creates virtual environments and installs pinned dependencies. |
