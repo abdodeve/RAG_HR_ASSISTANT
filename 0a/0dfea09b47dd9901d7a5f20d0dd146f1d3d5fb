@@ -1,0 +1,41 @@
+evaluation/datasets/questions_draft.md
+  s_c86767a31ada1c::t_3a3484c2d31a86 50
+  s_c86767a31ada1c::t_09d36b5fbada69 1-49
+docs/DECISIONS.md
+  s_c86767a31ada1c::t_24845b54024f7e 28-33,35
+docs/DATA_OVERVIEW.md
+  s_c86767a31ada1c::t_24845b54024f7e 5,95-112
+  s_c86767a31ada1c::t_af0de383991d85 10,19-20,22-51,113
+  s_c86767a31ada1c::t_cde30a61b62a65 9,11-17,21,116-119
+  s_c86767a31ada1c::t_28e6d4c9f64ded 120
+  s_c86767a31ada1c::t_efbf574f271438 52-88
+evaluation/datasets/README.md
+  s_c86767a31ada1c::t_28e6d4c9f64ded 3,5-7
+docs/LEARNING_LOG.md
+  s_c86767a31ada1c::t_235e4228c95f08 20-26
+docs/ROADMAP.md
+  s_c86767a31ada1c::t_dcbb43bcee77d3 8
+pyproject.toml
+  s_c86767a31ada1c::t_c081402b31ade2 15
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0a0dfea09b47dd9901d7a5f20d0dd146f1d3d5fb",
+  "prompts": {},
+  "humans": {
+    "h_112a1239c55557": {
+      "author": "Abdelhadi Habchi <abdelhadi.habchi@eutelsat.com>"
+    }
+  },
+  "sessions": {
+    "s_c86767a31ada1c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c3e18d47-98ee-466a-b789-55a33c08f76c",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Abdelhadi Habchi <abdelhadi.habchi@eutelsat.com>"
+    }
+  }
+}
