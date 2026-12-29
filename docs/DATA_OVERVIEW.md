@@ -111,6 +111,18 @@ Decisions made from the findings above. They are a **starting point**: we test t
 
 **To reconsider after evaluation (Phase 7):** if Excel questions (Q21-Q24 in the question draft) score badly, try pre-computed summary chunks or answering from the table with structured (SQL/pandas) queries.
 
+## What Phase 2 found and did (parsing and cleaning)
+
+Run `uv run python scripts/build_interim.py` to produce `data/interim/` (7 JSON files holding 10 PDF page records and 35 Excel row records). Decisions: D-005 and D-006.
+
+- **Loaders compared:** pdfplumber and PyMuPDF return identical tables in all 5 PDFs. pdfplumber keeps each table row on one line, so it was chosen.
+- **Glued cell (file 01):** the PDF draws two table columns overlapping (`seconda` and `ry8 weeks minimum`), so no loader can separate them. A narrow, tested cleaning rule repairs that one row: `16 weeks primary / 6 weeks secondary | 8 weeks minimum`.
+- **Cleaning needed:** only `(cid:127)` bullets (all 5 PDFs) and `L&D;` (file 01). No double spaces, hyphenated line breaks or repeated headers/footers exist, so no rules were written for them.
+- **Pandas pitfall (Excel):** the text `+2` in the `vs FY2023` column was silently read as the number 2. Reading with `dtype=object` keeps the sign. A test guards it.
+- **ESOP heading (file 04):** still the last line of page 1, with its content on page 2. Records are per page with the page number in the metadata; chunking (Phase 3) must join them.
+- **New source contradiction (file 02), not fixed:** the scoring table says `Outstanding ... Top 10%`, but the calibration rules say `Max 15% ... 'Outstanding' per department`. The assistant should cite the sources, not choose.
+- **Sensitive flag:** set on files 04 and 06, and on the 10 Top Performers rows of file 07 (see D-006).
+
 ## Checklist to complete in Phase 1
 
 - [x] Page count, text vs. scanned (needs OCR?), layout, tables, headers/footers per PDF (no OCR needed; see PDF findings)

@@ -5,15 +5,27 @@ description = "Learning project: RAG assistant over fictional HR documents"
 requires-python = ">=3.11"
 dependencies = [
     "openai",          # OpenRouter is OpenAI-compatible, so we use this client for the hello call
+    "openpyxl>=3.1.5",
+    "pandas>=3.1.2",
+    "pdfplumber>=0.11.11",
+    "pymupdf>=2.3",
     "python-dotenv",   # loads secrets from the .env file
 ]
 
 [dependency-groups]
 dev = [
+    "ipykernel>=7.4.0",
     "pytest",
     "ruff",
     "watchfiles>=1.3.0",
 ]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hr_assistant"]
 
 [tool.ruff]
 line-length = 100

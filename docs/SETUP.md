@@ -37,7 +37,13 @@ Verified on Windows 11 (PowerShell) during Phase 0.
    uv run ruff check .
    uv run ruff format --check .
    ```
-6. Start PostgreSQL + pgvector with docker-compose (Phase 5, not yet available).
+6. Build the Phase 2 output (parse and clean every source file). This writes 7 JSON files to
+   `data/interim/` and is safe to run again:
+   ```
+   uv run python scripts/build_interim.py
+   ```
+   `uv sync` also installs the project itself in editable mode, so `import hr_assistant` works.
+7. Start PostgreSQL + pgvector with docker-compose (Phase 5, not yet available).
 
 ## Adding a dependency
 

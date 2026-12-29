@@ -39,3 +39,12 @@ Plain-language definitions. Add new terms as they appear.
 | **Ruff** | Fast Python linter/formatter that catches errors and enforces consistent style. |
 | **pytest** | Python test runner. |
 | **uv** | Tool that creates virtual environments and installs pinned dependencies. |
+| **Cleaning rule** | A small function (text in, text out) that fixes one known problem, such as `(cid:127)` bullets. Each rule has its own test. |
+| **Normalization** | Making equivalent text look the same: spaces, line breaks, special characters. |
+| **Interim data** | Files produced between pipeline steps (here `data/interim/`). Generated, not committed, and recreated by running the code. |
+| **Sensitive flag** | A metadata field marking records with salary or named-employee data, so access control can use it later. |
+| **Reading order** | The order a human reads a page (top to bottom). Extracting prose and tables separately must put them back in this order. |
+| **Formula cell** | An Excel cell holding a calculation. If the file was never saved by Excel it has no stored result, so Python reads it as empty. |
+| **Regression test** | A test added after a bug, so the same bug cannot return unnoticed (example: the lost `+` sign in `+2`). |
+| **Fixture (pytest)** | A helper that builds test data, such as a tiny Excel file, for each test that asks for it. |
+| **Editable install** | Installing the project so Python imports `hr_assistant` straight from `src/`, and code changes apply at once. |
