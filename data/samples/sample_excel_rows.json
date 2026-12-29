@@ -1,0 +1,38 @@
+[
+  {
+    "metadata": {
+      "category": "performance_management",
+      "doc_type": "excel",
+      "file_name": "07_performance_dashboard_2024.xlsx",
+      "row": 3,
+      "sensitive": false,
+      "sheet": "Score Distribution",
+      "title": "Score Distribution — FY2024"
+    },
+    "text": "Score Distribution (Score Distribution — FY2024): Outstanding: Score Range 4.5 – 5.0, Count 9, % of Total 18.8%, vs FY2023 +2."
+  },
+  {
+    "metadata": {
+      "category": "performance_management",
+      "doc_type": "excel",
+      "file_name": "07_performance_dashboard_2024.xlsx",
+      "row": 4,
+      "sensitive": false,
+      "sheet": "Score Distribution",
+      "title": "Score Distribution — FY2024"
+    },
+    "text": "Score Distribution (Score Distribution — FY2024): Exceeds Expectations: Score Range 3.5 – 4.5, Count 20, % of Total 41.7%, vs FY2023 +3."
+  },
+  {
+    "metadata": {
+      "category": "performance_management",
+      "doc_type": "excel",
+      "file_name": "07_performance_dashboard_2024.xlsx",
+      "row": 5,
+      "sensitive": false,
+      "sheet": "Score Distribution",
+      "title": "Score Distribution — FY2024"
+    },
+    "text": "Score Distribution (Score Distribution — FY2024): Meets Expectations: Score Range 2.0 – 3.5, Count 17, % of Total 35.4%, vs FY2023 -1."
+  }
+]

@@ -88,7 +88,7 @@ Setup steps are in [docs/SETUP.md](docs/SETUP.md) (to be completed as the projec
 | [`knowledge_base/`](knowledge_base/) | The raw PDF/Excel source documents. **Never modified.** |
 | [`data/`](data/) | Generated data: `interim/` (parsed), `processed/` (cleaned + chunks), `samples/` (small committed examples). |
 | [`notebooks/`](notebooks/) | Exploration and learning experiments. |
-| [`src/hr_assistant/`](src/hr_assistant/) | The future application package, one sub-folder per pipeline stage (`ingestion`, `parsing`, `cleaning`, `chunking`, `embeddings`, `vectorstore`, `retrieval`, `generation`, `evaluation`, `api`, `core`). |
+| [`src/hr_assistant/`](src/hr_assistant/) | The application package, one sub-folder per pipeline stage (`ingestion`, `parsing`, `cleaning` are implemented; `chunking`, `embeddings`, `vectorstore`, `retrieval`, `generation`, `evaluation`, `api`, `core` come later). `pipeline.py` wires the stages together. |
 | [`tests/`](tests/) | `unit/` and `integration/` tests. |
 | [`evaluation/`](evaluation/) | Question datasets and evaluation run results. |
 | [`scripts/`](scripts/) | Small command-line helpers. |
