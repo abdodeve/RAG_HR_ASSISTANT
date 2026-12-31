@@ -1,0 +1,68 @@
+[
+  {
+    "id": "01_employee_handbook-16f6d24bbcc3",
+    "metadata": {
+      "category": "onboarding_people_ops",
+      "doc_type": "pdf",
+      "file_name": "01_employee_handbook.pdf",
+      "ordinal": 4,
+      "page_end": 1,
+      "page_start": 1,
+      "part": 1,
+      "parts": 1,
+      "section": "3. Leave Policy",
+      "sensitive": false,
+      "title": "Employee Handbook"
+    },
+    "text": "Employee Handbook > 3. Leave Policy\nLeave Type | Entitlement | Notice Required\nAnnual Leave | 25 days/year | 2 weeks minimum\nSick Leave | Unlimited (certified) | Same day (before 10:00)\nParental Leave | 16 weeks primary / 6 weeks secondary | 8 weeks minimum\nBereavement | 5 days (immediate family) | As soon as possible\nStudy / Exam Leave | 5 days/year | 4 weeks minimum\nVolunteering | 2 days/year | 2 weeks minimum"
+  },
+  {
+    "id": "04_compensation_and_benefits-e286f336fb18",
+    "metadata": {
+      "category": "compensation_benefits",
+      "doc_type": "pdf",
+      "file_name": "04_compensation_and_benefits.pdf",
+      "ordinal": 4,
+      "page_end": 2,
+      "page_start": 2,
+      "part": 1,
+      "parts": 1,
+      "section": "Stock Options (ESOP)",
+      "sensitive": true,
+      "title": "Compensation & Benefits Policy"
+    },
+    "text": "Compensation & Benefits Policy > Stock Options (ESOP)\nEmployees at Senior level and above receive stock options upon joining and at each promotion.\nVesting schedule: 4 years with 1-year cliff.\n- 25% vests after year 1 (cliff)\n- Remaining 75% vests monthly over years 2–4\n- Exercise window: 90 days after leaving the company"
+  },
+  {
+    "id": "07_performance_dashboard_2024-b44311b9b86f",
+    "metadata": {
+      "category": "performance_management",
+      "doc_type": "excel",
+      "file_name": "07_performance_dashboard_2024.xlsx",
+      "ordinal": 6,
+      "row_end": 3,
+      "row_start": 3,
+      "section": "Score Distribution",
+      "sensitive": false,
+      "sheet": "Score Distribution",
+      "title": "Score Distribution — FY2024"
+    },
+    "text": "Score Distribution (Score Distribution — FY2024): Outstanding: Score Range 4.5 – 5.0, Count 9, % of Total 18.8%, vs FY2023 +2."
+  },
+  {
+    "id": "07_performance_dashboard_2024-6e3fcd7ed9c6",
+    "metadata": {
+      "category": "performance_management",
+      "doc_type": "excel",
+      "file_name": "07_performance_dashboard_2024.xlsx",
+      "ordinal": 7,
+      "row_end": 4,
+      "row_start": 4,
+      "section": "Score Distribution",
+      "sensitive": false,
+      "sheet": "Score Distribution",
+      "title": "Score Distribution — FY2024"
+    },
+    "text": "Score Distribution (Score Distribution — FY2024): Exceeds Expectations: Score Range 3.5 – 4.5, Count 20, % of Total 41.7%, vs FY2023 +3."
+  }
+]

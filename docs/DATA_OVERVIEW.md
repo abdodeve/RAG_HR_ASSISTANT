@@ -123,6 +123,17 @@ Run `uv run python scripts/build_interim.py` to produce `data/interim/` (7 JSON 
 - **New source contradiction (file 02), not fixed:** the scoring table says `Outstanding ... Top 10%`, but the calibration rules say `Max 15% ... 'Outstanding' per department`. The assistant should cite the sources, not choose.
 - **Sensitive flag:** set on files 04 and 06, and on the 10 Top Performers rows of file 07 (see D-006).
 
+## What Phase 3 found and did (chunking)
+
+Run `uv run python scripts/build_chunks.py` (add `--show` to read every chunk) to produce `data/processed/`. Decision and parameters: D-007 (`config/chunking.toml`).
+
+- **Result:** 78 chunks: 43 from the 5 PDFs, 35 from the 2 Excel files (31 flagged sensitive). Size: smallest 83, median about 200, largest 554 characters (about 140 tokens).
+- **Why so small:** every PDF is 2 pages and each section is short, so splitting at headings produces chunks of 3 to 8 lines. A size limit would only matter for much longer documents.
+- **Headings:** all headings of the 5 PDFs were found, including the ESOP heading at the bottom of page 1 (its chunk is marked page 2, where its content is). Sub-headings keep their parent in the section path (`5. Benefits > Financial`, `The Four Dimensions > 1. Delivery & Results (35%)`).
+- **Tables:** all 10 PDF tables sit whole inside one chunk each.
+- **Size experiment (`scripts/compare_chunk_sizes.py`, PDFs only):** a plain `RecursiveCharacterTextSplitter` over the file text cut 3 of 10 tables at 600 characters (about 150 tokens), and 1 of 10 at 1200 and 2000 (about 300 and 500 tokens); it only stopped cutting at 3200 (about 800 tokens), with 5 chunks that mix several topics. Heading-aware chunking cut none from 600 characters up, and gave the same 43 chunks at every size.
+- **Not solved here:** the `30 / 60 / 90 Day Goals` heading of file 03 has no body, and its three sub-headings use the same style, so it does not appear in their path; the title and `First 30 Days` still identify them. The Excel aggregate questions (Q21-Q24) are unchanged: the chunks are still single rows.
+
 ## Checklist to complete in Phase 1
 
 - [x] Page count, text vs. scanned (needs OCR?), layout, tables, headers/footers per PDF (no OCR needed; see PDF findings)
