@@ -59,7 +59,7 @@ Table `chunks` (names may change):
 | `id` | text/uuid | Stable ID derived from source + position (makes re-runs idempotent). |
 | `content` | text | The chunk text shown to the LLM. |
 | `embedding` | `vector(N)` | N = embedding model dimension. |
-| `metadata` | jsonb | `source_file`, `category`, `page`/`sheet`, `row_range`, `section`, `doc_type`. |
+| `metadata` | jsonb | `file_name`, `category`, `doc_type`, `title`, `section`, `sensitive`, `ordinal`; PDF: `page_start`, `page_end`, `part`, `parts`; Excel: `sheet`, `row_start`, `row_end`. (Final names from phase 3, see D-007.) |
 | `embedding_model` | text | Which model produced the vector. |
 | `created_at` | timestamptz | Ingestion time. |
 

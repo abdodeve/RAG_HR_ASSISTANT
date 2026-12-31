@@ -94,3 +94,34 @@ def test_write_records_keeps_special_characters_readable(tmp_path):
     raw = out.read_text(encoding="utf-8")
     assert "\u20ac500 \u2013 ok" in raw  # not escaped as \u20ac
     assert json.loads(raw)[0]["text"] == "\u20ac500 \u2013 ok"
+
+
+# ------------------------------------------------------------------ phase 3: build_chunks
+
+
+def test_build_chunks_writes_chunks_and_manifest_and_is_idempotent(tiny_kb, tmp_path):
+    from hr_assistant.chunking.chunker import ChunkingConfig
+    from hr_assistant.pipeline import build_chunks
+
+    interim, processed = tmp_path / "interim", tmp_path / "processed"
+    build_interim(tiny_kb, interim)
+    config = ChunkingConfig(max_chars=500, overlap_chars=50)
+
+    results = build_chunks(interim, processed, config)
+    first = {p.name: p.read_bytes() for p in processed.glob("*.json")}
+    build_chunks(interim, processed, config)
+    second = {p.name: p.read_bytes() for p in processed.glob("*.json")}
+
+    assert sorted(results) == ["policy", "report"]
+    assert sorted(first) == ["manifest.json", "policy.json", "report.json"]
+    assert first == second
+    manifest = json.loads(first["manifest.json"])
+    assert manifest["parameters"] == {"max_chars": 500, "overlap_chars": 50}
+    assert manifest["stats"]["count"] == sum(len(c) for c in results.values())
+
+
+def test_build_chunks_needs_interim_files(tmp_path):
+    from hr_assistant.pipeline import build_chunks
+
+    with pytest.raises(FileNotFoundError):
+        build_chunks(tmp_path / "empty", tmp_path / "out")

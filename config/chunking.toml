@@ -1,0 +1,9 @@
+# Chunking parameters (phase 3). Read by hr_assistant.chunking.chunker.load_config.
+# Sizes are in characters (about 4 characters = 1 token in English). See docs/DECISIONS.md D-007.
+
+# Upper limit for one chunk, including its "Document title > Section" header line.
+max_chars = 1500
+
+# Text shared by neighbouring chunks when an oversize paragraph has to be cut in pieces.
+# It is NOT used between sections: a heading is already a clean boundary.
+overlap_chars = 150

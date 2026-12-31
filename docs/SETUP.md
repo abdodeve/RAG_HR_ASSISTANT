@@ -43,7 +43,13 @@ Verified on Windows 11 (PowerShell) during Phase 0.
    uv run python scripts/build_interim.py
    ```
    `uv sync` also installs the project itself in editable mode, so `import hr_assistant` works.
-7. Start PostgreSQL + pgvector with docker-compose (Phase 5, not yet available).
+7. Build the Phase 3 output (chunks, from the files made in step 6). This writes 7 JSON files and
+   a `manifest.json` to `data/processed/` and is safe to run again:
+   ```
+   uv run python scripts/build_chunks.py
+   ```
+   Optional experiment: `uv run python scripts/compare_chunk_sizes.py`.
+8. Start PostgreSQL + pgvector with docker-compose (Phase 5, not yet available).
 
 ## Adding a dependency
 

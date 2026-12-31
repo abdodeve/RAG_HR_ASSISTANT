@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Learning project: RAG assistant over fictional HR documents"
 requires-python = ">=3.11"
 dependencies = [
+    "langchain-text-splitters",  # phase 3: splits oversize text blocks into chunks
     "openai",          # OpenRouter is OpenAI-compatible, so we use this client for the hello call
     "openpyxl>=3.1.5",
     "pandas>=3.1.2",

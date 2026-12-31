@@ -8,6 +8,10 @@ Plain-language definitions. Add new terms as they appear.
 | **RAG** | Retrieval-Augmented Generation: fetch relevant documents first, then let the LLM answer using them. |
 | **Parsing** | Extracting text/tables from files like PDF or Excel. |
 | **Chunk** | A piece of a document (a few sentences to paragraphs) stored and retrieved as a unit. |
+| **Heading-aware chunking** | Splitting a document where its headings start, instead of every N characters, so each chunk is one section. |
+| **Section path** | The chain of headings above a chunk, such as `5. Benefits > Financial`. Added as the first line of the chunk text. |
+| **Chunk ID** | Stable name of a chunk, built from the file name and a hash of its content, so reloading never creates duplicates. |
+| **Hash (SHA-256)** | A fixed-size fingerprint of some text: the same text always gives the same fingerprint, and any change gives a different one. |
 | **Overlap** | Text shared between neighboring chunks so ideas are not cut in half. |
 | **Metadata** | Extra info about a chunk: source file, page, sheet, category. |
 | **Embedding** | A list of numbers (vector) representing the meaning of a text. |
