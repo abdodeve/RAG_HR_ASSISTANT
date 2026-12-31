@@ -1,0 +1,84 @@
+docs/DECISIONS.md
+  s_d69780d0827dfb::t_a80eb58e48734f 52
+  s_d69780d0827dfb::t_a6df23374b5dd7 51,53-64
+tests/unit/README.md
+  s_d69780d0827dfb::t_a80eb58e48734f 10-11,17
+data/samples/README.md
+  s_d69780d0827dfb::t_a80eb58e48734f 3,9,13
+scripts/README.md
+  s_d69780d0827dfb::t_a80eb58e48734f 9-10
+config/chunking.toml
+  s_d69780d0827dfb::t_de603b32ff7260 1-9
+scripts/build_chunks.py
+  s_d69780d0827dfb::t_de603b32ff7260 1-16,18-32
+  s_d69780d0827dfb::t_9f6862611a6945 17
+src/hr_assistant/chunking/stats.py
+  s_d69780d0827dfb::t_de603b32ff7260 1-26
+docs/GLOSSARY.md
+  s_d69780d0827dfb::t_a80eb58e48734f 11-14
+tests/unit/chunking/test_sections.py
+  s_d69780d0827dfb::t_cd617337e35ded 1-68,70-80,82-113
+  s_d69780d0827dfb::t_842fffff73bf15 69,81
+data/processed/README.md
+  s_d69780d0827dfb::t_a80eb58e48734f 3,5-23
+scripts/compare_chunk_sizes.py
+  s_d69780d0827dfb::t_2b536ff4e7393e 1-58,63-74,78,83-87
+  s_d69780d0827dfb::t_842fffff73bf15 59-62,75-77,79-82
+src/hr_assistant/pipeline.py
+  s_d69780d0827dfb::t_de603b32ff7260 4-6,12-13,22-23,90-131
+  s_d69780d0827dfb::t_f00a13d964a4c1 132
+config/README.md
+  s_d69780d0827dfb::t_a80eb58e48734f 3,5-9
+tests/unit/test_samples.py
+  s_d69780d0827dfb::t_a80eb58e48734f 31-47
+src/hr_assistant/chunking/chunker.py
+  s_d69780d0827dfb::t_842fffff73bf15 56,161-165
+  s_d69780d0827dfb::t_84ee4e3f15b621 1-55,57-160,166-202
+src/hr_assistant/chunking/__init__.py
+  s_d69780d0827dfb::t_de603b32ff7260 1-5
+pyproject.toml
+  s_d69780d0827dfb::t_61fc77ffdc12aa 7
+tests/unit/chunking/test_chunker.py
+  s_d69780d0827dfb::t_842fffff73bf15 91,102,105,108,116,136-142,151-159,170
+  s_d69780d0827dfb::t_cd617337e35ded 1-90,92-101,103-104,106-107,109-115,117-135,143-150,160-169,171-177
+docs/DATA_OVERVIEW.md
+  s_d69780d0827dfb::t_a80eb58e48734f 126-136
+docs/ARCHITECTURE.md
+  s_d69780d0827dfb::t_a80eb58e48734f 62
+src/hr_assistant/chunking/README.md
+  s_d69780d0827dfb::t_a80eb58e48734f 3,5-15
+data/samples/sample_chunks.json
+  s_d69780d0827dfb::t_9f6862611a6945 1-68
+tests/unit/test_pipeline.py
+  s_d69780d0827dfb::t_cd617337e35ded 97-127
+tests/unit/chunking/test_stats.py
+  s_d69780d0827dfb::t_cd617337e35ded 1-21
+docs/ROADMAP.md
+  s_d69780d0827dfb::t_a80eb58e48734f 10
+docs/SETUP.md
+  s_d69780d0827dfb::t_a80eb58e48734f 46-52
+src/hr_assistant/chunking/sections.py
+  s_d69780d0827dfb::t_3420bb212ca9ae 150
+  s_d69780d0827dfb::t_8d94e9e9b67706 98-102,109-110,117-118,120,124
+  s_d69780d0827dfb::t_3b9d9cef1c25b0 1-97,103-108,111-116,119,121-123,125-149,151-161
+tests/unit/chunking/README.md
+  s_d69780d0827dfb::t_cd617337e35ded 1-3
+uv.lock
+  s_d69780d0827dfb::t_e4da575521505d 62-70,435-443,485,504,521-533,547-561,787-807,838-909,922-984,2014-2040,2098-2106,2205-2279,2358-2778
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "0af2869956f59cf856d84dfcf80161f75be28a7d",
+  "prompts": {},
+  "sessions": {
+    "s_d69780d0827dfb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37fb135d-7051-4393-b258-e5d49d624a7b",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "abdodeve <abdelhadi.barz@gmail.com>"
+    }
+  }
+}
