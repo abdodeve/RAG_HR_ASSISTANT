@@ -1,0 +1,141 @@
+src/hr_assistant/core/settings.py
+  s_e09d1c1bb1746f::t_3ae9dbe5b68047 29
+  s_e09d1c1bb1746f::t_f3f9f3a33c615b 54-56
+  s_e09d1c1bb1746f::t_c12c6992d85a0f 1-28,30-53,57-80
+tests/unit/retrieval/test_retriever.py
+  s_e09d1c1bb1746f::t_dc1892fb4ce309 1-41
+docs/EVALUATION.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 1-54
+src/hr_assistant/embeddings/client.py
+  s_e09d1c1bb1746f::t_feca526704ec63 1-64,68-116
+  s_e09d1c1bb1746f::t_b6c51a05453bab 65-67
+evaluation/datasets/questions.json
+  s_e09d1c1bb1746f::t_db85d3d67fbe4e 1-276
+deploy/docker/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5-10
+deploy/docker/docker-compose.yml
+  s_e09d1c1bb1746f::t_d02cdc8e8d6c4c 1-25
+src/hr_assistant/evaluation/judge.py
+  s_e09d1c1bb1746f::t_c515709f45a93b 1-58
+scripts/build_eval_set.py
+  s_e09d1c1bb1746f::t_db85d3d67fbe4e 1-23
+scripts/embed_chunks.py
+  s_e09d1c1bb1746f::t_f3f9f3a33c615b 1-33
+tests/unit/embeddings/test_client.py
+  s_e09d1c1bb1746f::t_dc1892fb4ce309 1-59
+tests/unit/test_security.py
+  s_e09d1c1bb1746f::t_221e24db974790 1-57
+tests/integration/test_vectorstore.py
+  s_e09d1c1bb1746f::t_8416ebc70cd04f 1-112
+pyproject.toml
+  s_e09d1c1bb1746f::t_338ed81a765a41 7,13-14,17,22
+  s_e09d1c1bb1746f::t_221e24db974790 24
+docs/GLOSSARY.md
+  s_e09d1c1bb1746f::t_06ce4bb5656a72 55-78
+docs/SECURITY.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 19-52
+evaluation/results/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5
+src/hr_assistant/evaluation/dataset.py
+  s_e09d1c1bb1746f::t_db85d3d67fbe4e 1-34
+src/hr_assistant/pipeline.py
+  s_e09d1c1bb1746f::t_f3f9f3a33c615b 133-140
+src/hr_assistant/core/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5-11
+.env.example
+  s_e09d1c1bb1746f::t_221e24db974790 3,6-11,13-15,20-29
+tests/unit/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 11-17,24-27
+scripts/load_vectorstore.py
+  s_e09d1c1bb1746f::t_f3f9f3a33c615b 1-30
+scripts/run_eval.py
+  s_e09d1c1bb1746f::t_db85d3d67fbe4e 1-50
+tests/unit/evaluation/test_evaluation.py
+  s_e09d1c1bb1746f::t_dc1892fb4ce309 1-26,57-96
+  s_e09d1c1bb1746f::t_b6c51a05453bab 27-56
+src/hr_assistant/evaluation/metrics.py
+  s_e09d1c1bb1746f::t_db85d3d67fbe4e 1-56
+README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 5,87,91
+tests/unit/generation/test_answer.py
+  s_e09d1c1bb1746f::t_dc1892fb4ce309 1-79
+src/hr_assistant/retrieval/retriever.py
+  s_e09d1c1bb1746f::t_f3f9f3a33c615b 1-34
+src/hr_assistant/retrieval/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5-9
+src/hr_assistant/generation/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5-9
+tests/unit/core/test_logging_and_metrics.py
+  s_e09d1c1bb1746f::t_dc1892fb4ce309 1-29
+tests/conftest.py
+  s_e09d1c1bb1746f::t_dc1892fb4ce309 61-65,67-137
+  s_e09d1c1bb1746f::t_b6c51a05453bab 66
+docs/ARCHITECTURE.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 93-99
+docs/LEARNING_LOG.md
+  s_e09d1c1bb1746f::t_06ce4bb5656a72 27-61
+deploy/monitoring/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5-11
+scripts/ask.py
+  s_e09d1c1bb1746f::t_db85d3d67fbe4e 1-50
+src/hr_assistant/evaluation/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5-14
+src/hr_assistant/generation/answer.py
+  s_e09d1c1bb1746f::t_c515709f45a93b 1-121
+src/hr_assistant/evaluation/runner.py
+  s_e09d1c1bb1746f::t_db85d3d67fbe4e 1-82
+tests/unit/core/test_settings.py
+  s_e09d1c1bb1746f::t_dc1892fb4ce309 1-33
+src/hr_assistant/core/metrics.py
+  s_e09d1c1bb1746f::t_c12c6992d85a0f 1-33
+scripts/similarity_demo.py
+  s_e09d1c1bb1746f::t_4aa151f4595c3d 1-62
+docs/ROADMAP.md
+  s_e09d1c1bb1746f::t_06ce4bb5656a72 11-16
+deploy/ci/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5-8
+src/hr_assistant/embeddings/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5-9
+scripts/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 11-23
+docs/DECISIONS.md
+  s_e09d1c1bb1746f::t_be8127910c2b86 65-105,107-110
+src/hr_assistant/vectorstore/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5-9
+src/hr_assistant/vectorstore/store.py
+  s_e09d1c1bb1746f::t_e7e27f7558d9e6 1-16,18-95,97-100,105-120,122-150
+  s_e09d1c1bb1746f::t_3bca835029815c 17,96,121
+  s_e09d1c1bb1746f::t_b6c51a05453bab 101-104
+.github/workflows/ci.yml
+  s_e09d1c1bb1746f::t_221e24db974790 1-47,49-52
+  s_e09d1c1bb1746f::t_5016b6424d6219 48
+src/hr_assistant/core/logging.py
+  s_e09d1c1bb1746f::t_c12c6992d85a0f 1-37
+tests/unit/api/test_api.py
+  s_e09d1c1bb1746f::t_8416ebc70cd04f 1-180
+src/hr_assistant/api/app.py
+  s_e09d1c1bb1746f::t_065299fb0403b0 1-140,144-148,152-256
+  s_e09d1c1bb1746f::t_b6c51a05453bab 141-143,149-151
+src/hr_assistant/api/README.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 3,5-9
+docs/SETUP.md
+  s_e09d1c1bb1746f::t_e3a28a349f0790 52-86,105-114
+uv.lock
+  s_e09d1c1bb1746f::t_2443eba7ccc8ad 22-30,71-97,352-360,451-466,496-504,532-558,582,588-589,592,597,599,607,613-614,617,622,624,1019-1042,1055-1063,1127-1214,1507-1527,1656-1664,1755-1809,1883-1962,1981-1992,2211-2219,2457-2469,2504-2512,2527-2539,2558-2638,2812-2824
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3b54d6a68246405b66fc14ec1596c30103bc36cb",
+  "prompts": {},
+  "sessions": {
+    "s_e09d1c1bb1746f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a20f94a5-8064-4447-a790-a6a4e17c3841",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "abdodeve <abdelhadi.barz@gmail.com>"
+    }
+  }
+}
