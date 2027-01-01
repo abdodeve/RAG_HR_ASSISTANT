@@ -52,3 +52,27 @@ Plain-language definitions. Add new terms as they appear.
 | **Regression test** | A test added after a bug, so the same bug cannot return unnoticed (example: the lost `+` sign in `+2`). |
 | **Fixture (pytest)** | A helper that builds test data, such as a tiny Excel file, for each test that asks for it. |
 | **Editable install** | Installing the project so Python imports `hr_assistant` straight from `src/`, and code changes apply at once. |
+| **Embedding** | A list of numbers (here 1024) that represents the meaning of a text. Texts with similar meaning get vectors that point in similar directions. |
+| **Cosine similarity** | How much two vectors point the same way: 1 = same direction, 0 = unrelated. Cosine *distance* = 1 - similarity (what pgvector's `<=>` returns). |
+| **Batching** | Sending many texts in one API call, which is faster and cheaper than one call per text. |
+| **Embedding cache** | A file remembering the vector of each text already embedded, so it is never paid for twice. |
+| **pgvector** | A PostgreSQL extension that adds the `vector` column type, distance operators and vector indexes. |
+| **HNSW** | A vector index that finds *approximately* the nearest vectors very quickly (a layered graph of neighbours). Approximate = it may rarely miss the true best match. |
+| **Upsert** | Insert a row, or update it if its ID already exists. Makes loading repeatable. |
+| **Top-k** | The k most similar chunks returned by a search (here k = 5). |
+| **Retriever** | The part that turns a question into the most relevant chunks. |
+| **Grounding** | Forcing an answer to come from the retrieved documents, with citations, instead of from the model's memory. |
+| **Hallucination** | A fluent answer that is not supported by the documents. |
+| **Prompt injection** | Text (in a question or a document) that tries to give the LLM new instructions. Reduced by treating it as data; never fully removed. |
+| **Reasoning model** | A chat model that "thinks" in hidden tokens before answering. Those tokens count against `max_tokens`. |
+| **Hit rate (recall@k)** | Share of questions for which a correct source appears in the top k results. |
+| **MRR** | Mean reciprocal rank: average of 1 / (rank of the first correct result). 1.0 = always first. |
+| **Faithfulness** | Whether every claim of an answer is supported by the retrieved text. |
+| **LLM-as-judge** | Using a model to grade answers. Cheap and fast, but imperfect: use it to compare runs and read the failures yourself. |
+| **Regression gate** | A check that fails when a score drops below a threshold, so a change cannot silently make things worse. |
+| **API key / role** | A secret sent in the `X-API-Key` header. Its role (`employee`, `hr`) decides what the caller may see. |
+| **Rate limiting** | Refusing callers who send too many requests per minute (HTTP 429). |
+| **Request ID** | A unique ID on a request, repeated in the response and every log line, so one request can be followed through the logs. |
+| **Structured logging** | Logs written as JSON, one object per line, so they can be searched and counted. |
+| **Fake / test double** | A stand-in object (here a fake OpenAI client) that makes tests fast, free and repeatable. |
+| **CI** | Continuous integration: a server that runs lint and tests on every push. |

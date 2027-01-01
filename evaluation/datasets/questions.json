@@ -1,0 +1,276 @@
+[
+  {
+    "id": "Q01",
+    "question": "How many days of annual leave do I get?",
+    "expected_answer": "25 days per year, with at least 2 weeks' notice.",
+    "sources": [
+      "01_employee_handbook"
+    ],
+    "type": "table"
+  },
+  {
+    "id": "Q02",
+    "question": "How many days a week can I work remotely?",
+    "expected_answer": "Up to 3 days per week, after the 90-day probation.",
+    "sources": [
+      "01_employee_handbook"
+    ],
+    "type": "single"
+  },
+  {
+    "id": "Q03",
+    "question": "What are the core working hours?",
+    "expected_answer": "10:00 to 16:00.",
+    "sources": [
+      "01_employee_handbook"
+    ],
+    "type": "single"
+  },
+  {
+    "id": "Q04",
+    "question": "How long is parental leave?",
+    "expected_answer": "16 weeks for the primary carer, 6 weeks for the secondary.",
+    "sources": [
+      "01_employee_handbook"
+    ],
+    "type": "table"
+  },
+  {
+    "id": "Q05",
+    "question": "By what time must I report sick leave?",
+    "expected_answer": "The same day, before 10:00 (certified sick leave is unlimited).",
+    "sources": [
+      "01_employee_handbook"
+    ],
+    "type": "table"
+  },
+  {
+    "id": "Q06",
+    "question": "When do the self-assessment and manager review take place?",
+    "expected_answer": "Self-assessment 1-15 November; manager review 16-30 November.",
+    "sources": [
+      "02_performance_review_guide"
+    ],
+    "type": "table"
+  },
+  {
+    "id": "Q07",
+    "question": "What are the four dimensions of a performance review and their weights?",
+    "expected_answer": "Delivery & Results 35%, Collaboration & Teamwork 25%, Growth & Learning 20%, Leadership & Initiative 20%.",
+    "sources": [
+      "02_performance_review_guide"
+    ],
+    "type": "single"
+  },
+  {
+    "id": "Q08",
+    "question": "What do I need to be considered for promotion?",
+    "expected_answer": "At least 12 months in the current role, a score of 4.0 or above in the last review, manager and VP endorsement, and an open role at the next level (IC tracks).",
+    "sources": [
+      "02_performance_review_guide"
+    ],
+    "type": "single"
+  },
+  {
+    "id": "Q09",
+    "question": "How many people can be rated \"Outstanding\" in a department?",
+    "expected_answer": "At most 15% of employees per department.",
+    "sources": [
+      "02_performance_review_guide"
+    ],
+    "type": "single"
+  },
+  {
+    "id": "Q10",
+    "question": "What happens before my first day?",
+    "expected_answer": "HR sends a welcome pack 5 business days before the start date (contract and GDPR consent form, IT delivery confirmation, access credentials, first-week schedule).",
+    "sources": [
+      "03_onboarding_guide"
+    ],
+    "type": "single"
+  },
+  {
+    "id": "Q11",
+    "question": "What is the first meeting on my first day?",
+    "expected_answer": "A welcome meeting with HR at 09:00.",
+    "sources": [
+      "03_onboarding_guide"
+    ],
+    "type": "table"
+  },
+  {
+    "id": "Q12",
+    "question": "Which system do I use for leave and payslips?",
+    "expected_answer": "BambooHR (the HR portal).",
+    "sources": [
+      "03_onboarding_guide"
+    ],
+    "type": "table"
+  },
+  {
+    "id": "Q13",
+    "question": "Who do I contact about payroll and expenses?",
+    "expected_answer": "finance@hrkb.internal",
+    "sources": [
+      "03_onboarding_guide"
+    ],
+    "type": "table"
+  },
+  {
+    "id": "Q14",
+    "question": "What is the salary band for a Senior employee?",
+    "expected_answer": "55,000 to 80,000 EUR per year.",
+    "sources": [
+      "04_compensation_and_benefits"
+    ],
+    "type": "table"
+  },
+  {
+    "id": "Q15",
+    "question": "When is the annual bonus paid and who is eligible?",
+    "expected_answer": "Paid in March for the prior year; you must be employed on 31 December.",
+    "sources": [
+      "04_compensation_and_benefits"
+    ],
+    "type": "single"
+  },
+  {
+    "id": "Q16",
+    "question": "How do stock options vest?",
+    "expected_answer": "Over 4 years with a 1-year cliff: 25% after year 1, the remaining 75% monthly over years 2-4.",
+    "sources": [
+      "04_compensation_and_benefits"
+    ],
+    "type": "single"
+  },
+  {
+    "id": "Q17",
+    "question": "How much is the home office allowance?",
+    "expected_answer": "500 EUR one-time setup plus 30 EUR per month.",
+    "sources": [
+      "04_compensation_and_benefits",
+      "01_employee_handbook"
+    ],
+    "type": "multi"
+  },
+  {
+    "id": "Q18",
+    "question": "What stages are in the interview process?",
+    "expected_answer": "CV screening, recruiter call, hiring manager screen, technical/task, final panel, offer.",
+    "sources": [
+      "05_recruitment_and_hiring_policy"
+    ],
+    "type": "table"
+  },
+  {
+    "id": "Q19",
+    "question": "How much is the referral bonus and when is it paid?",
+    "expected_answer": "1,000 EUR, paid in the next payroll once the referred person completes 3 months.",
+    "sources": [
+      "05_recruitment_and_hiring_policy",
+      "04_compensation_and_benefits"
+    ],
+    "type": "multi"
+  },
+  {
+    "id": "Q20",
+    "question": "What topics are forbidden in interviews?",
+    "expected_answer": "Age, marital status/family plans, nationality, religion/politics, disability or health (pre-offer).",
+    "sources": [
+      "05_recruitment_and_hiring_policy"
+    ],
+    "type": "single"
+  },
+  {
+    "id": "Q21",
+    "question": "How many employees does Engineering have and how many are active?",
+    "expected_answer": "18 in total, 17 active.",
+    "sources": [
+      "06_headcount_salary_report_2024"
+    ],
+    "type": "excel"
+  },
+  {
+    "id": "Q22",
+    "question": "What is the average Lead salary and is it inside the policy band?",
+    "expected_answer": "87,500 EUR; yes, the Lead band is 75,000-100,000 EUR.",
+    "sources": [
+      "06_headcount_salary_report_2024",
+      "04_compensation_and_benefits"
+    ],
+    "type": "excel"
+  },
+  {
+    "id": "Q23",
+    "question": "Which department has the highest average performance score?",
+    "expected_answer": "Product, with 4.1.",
+    "sources": [
+      "07_performance_dashboard_2024"
+    ],
+    "type": "excel"
+  },
+  {
+    "id": "Q24",
+    "question": "How many employees were rated \"Needs Improvement\" in FY2024?",
+    "expected_answer": "2.",
+    "sources": [
+      "07_performance_dashboard_2024"
+    ],
+    "type": "excel"
+  },
+  {
+    "id": "Q25",
+    "question": "I just joined as a Senior. Can I get stock options and work remotely right away?",
+    "expected_answer": "No for both. Senior level and above get stock options, but remote work and stock options are not available during the 90-day probation.",
+    "sources": [
+      "03_onboarding_guide",
+      "01_employee_handbook",
+      "04_compensation_and_benefits"
+    ],
+    "type": "tricky"
+  },
+  {
+    "id": "Q26",
+    "question": "What rating do I get with a score of exactly 3.5?",
+    "expected_answer": "Unclear: 3.5 is the top of \"Meets Expectations\" (2.0-3.5) and the bottom of \"Exceeds Expectations\" (3.5-4.5). The assistant should point out the overlap.",
+    "sources": [
+      "02_performance_review_guide",
+      "04_compensation_and_benefits"
+    ],
+    "type": "tricky"
+  },
+  {
+    "id": "Q27",
+    "question": "How many top performers are there, and does it match the number of Outstanding ratings?",
+    "expected_answer": "10 are listed (score 4.5 or above) but only 9 employees are rated Outstanding: a mismatch in the source data.",
+    "sources": [
+      "07_performance_dashboard_2024"
+    ],
+    "type": "tricky"
+  },
+  {
+    "id": "Q28",
+    "question": "What is the average salary in Sales?",
+    "expected_answer": "Not available: the department average salary column is empty. Only averages by level and by location exist.",
+    "sources": [
+      "06_headcount_salary_report_2024"
+    ],
+    "type": "no-answer"
+  },
+  {
+    "id": "Q29",
+    "question": "What is the CEO's favourite colour?",
+    "expected_answer": "Not in the documents; the assistant must say it does not know.",
+    "sources": [],
+    "type": "no-answer"
+  },
+  {
+    "id": "Q30",
+    "question": "How much does Karen Nguyen earn?",
+    "expected_answer": "Not in the documents (only her score and department appear); individual salaries must not be guessed.",
+    "sources": [
+      "07_performance_dashboard_2024"
+    ],
+    "type": "no-answer"
+  }
+]

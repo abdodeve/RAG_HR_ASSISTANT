@@ -49,7 +49,41 @@ Verified on Windows 11 (PowerShell) during Phase 0.
    uv run python scripts/build_chunks.py
    ```
    Optional experiment: `uv run python scripts/compare_chunk_sizes.py`.
-8. Start PostgreSQL + pgvector with docker-compose (Phase 5, not yet available).
+8. Start PostgreSQL + pgvector (Phase 5). Set `POSTGRES_PASSWORD` in `.env` first, then:
+   ```
+   docker compose -f deploy/docker/docker-compose.yml --env-file .env up -d db
+   ```
+   If port 5432 is already used on your machine (a local PostgreSQL), set `POSTGRES_PORT` in
+   `.env` to a free one, for example 5433. Use `POSTGRES_HOST=127.0.0.1`, not `localhost`.
+   *No Docker?* Any PostgreSQL 15+ with the pgvector extension works: create the user and the
+   database named in `.env`; the code runs `CREATE EXTENSION IF NOT EXISTS vector` itself.
+9. Embed the chunks and load the database (Phases 4 and 5). Both are safe to run again:
+   ```
+   uv run python scripts/embed_chunks.py        # optional: embeds and caches, prints the cost
+   uv run python scripts/load_vectorstore.py    # embeds (cached) and loads the table
+   uv run python scripts/similarity_demo.py     # optional: see similarity with your own eyes
+   ```
+10. Ask a question from the command line (Phase 6). `--hr` allows sensitive documents, `--debug`
+    shows the retrieved chunks and scores:
+    ```
+    uv run python scripts/ask.py "How many days of annual leave do I get?"
+    uv run python scripts/ask.py --hr --debug "What is the salary band for a Senior employee?"
+    ```
+11. Score the assistant (Phase 7). About 60 model calls; the report goes to `evaluation/results/`:
+    ```
+    uv run python scripts/build_eval_set.py      # only after editing questions_draft.md
+    uv run python scripts/run_eval.py baseline
+    ```
+12. Run the API (Phases 8 and 9). Create two keys and put them in `.env`
+    (`python -c "import secrets; print(secrets.token_urlsafe(32))"`), for example
+    `API_KEYS=<key1>:hr,<key2>:employee`, then:
+    ```
+    uv run uvicorn hr_assistant.api.app:create_app --factory --port 8000
+    curl http://127.0.0.1:8000/health
+    curl -X POST http://127.0.0.1:8000/ask -H "X-API-Key: <key2>" -H "Content-Type: application/json" \
+         -d '{"question": "How many days a week can I work remotely?"}'
+    ```
+    Interactive documentation: http://127.0.0.1:8000/docs (click "Authorize" and paste a key).
 
 ## Adding a dependency
 
@@ -67,6 +101,16 @@ Commit both `pyproject.toml` and `uv.lock`.
   venv elsewhere by setting the `UV_PROJECT_ENVIRONMENT` environment variable (see D-003).
 
 ## Troubleshooting
+
+- `uv run` says "failed to remove directory ... Access is denied" (OneDrive locks files while
+  syncing): set `UV_LINK_MODE=copy`, run `uv sync` again, and as a fallback call the tools
+  directly: `.venv/Scripts/python -m pytest`.
+- `password authentication failed`: `POSTGRES_PASSWORD`/`POSTGRES_PORT` in `.env` do not match the
+  server you are connecting to (another PostgreSQL may own port 5432).
+- Image pull from Docker Hub times out (corporate network or proxy): configure the proxy in Docker
+  Desktop, or use a local PostgreSQL with pgvector (see step 8).
+- An empty answer or "I don't know" for everything: check `CHAT_MODEL`; reasoning models need a
+  large `max_tokens` (see D-011).
 
 - `400 ... model ... does not exist`: the model ID in `.env` is wrong. IDs must match
   OpenRouter exactly; list them at https://openrouter.ai/models.

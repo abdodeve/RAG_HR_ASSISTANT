@@ -90,3 +90,10 @@ Indexes: vector index (HNSW or IVFFlat) on `embedding`; optional GIN index on `m
 4. Hybrid search and re-ranking: worth the complexity? Decide using evaluation (phase 7).
 5. Authentication method for the API (phase 9).
 6. Deployment target (phase 10).
+
+## 7. As built (end of Phase 9)
+
+- **Offline:** `scripts/build_interim.py` → `build_chunks.py` → `load_vectorstore.py` (embeds with a disk cache, upserts into pgvector).
+- **Online:** `POST /ask` → authenticate + rate limit → `retrieve()` (embed question, SQL top-k with the sensitive/category filter) → `generate_answer()` (one chat call) → answer + cited sources.
+- **Not built, on purpose:** hybrid search, re-ranking, conversation history, async/streaming, per-user identity. Each is justified or rejected in `docs/DECISIONS.md` (D-011, D-013) and can be added when `docs/EVALUATION.md` shows a need.
+- **Deployment (Phase 10)** is not part of this stage: no Dockerfile for the API yet; `deploy/docker/docker-compose.yml` runs the database only.

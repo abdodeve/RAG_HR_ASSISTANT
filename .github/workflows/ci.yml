@@ -1,0 +1,52 @@
+# Continuous integration: every push and pull request must pass lint + tests.
+# The database tests run against a real PostgreSQL with pgvector (service container).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg16
+        env:
+          POSTGRES_USER: hr_assistant
+          POSTGRES_PASSWORD: ci-password
+          POSTGRES_DB: hr_assistant
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U hr_assistant" --health-interval 5s
+          --health-timeout 3s --health-retries 10
+    env:
+      POSTGRES_HOST: 127.0.0.1
+      POSTGRES_USER: hr_assistant
+      POSTGRES_PASSWORD: ci-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Lint (Ruff)
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+      - name: Tests (no API key needed: the LLM is faked)
+        run: uv run pytest -q
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --frozen
+      - name: Known-vulnerability scan of dependencies
+        run: uv run pip-audit --ignore-vuln CVE-2026-137940  # pillow: no fix yet, we never render images (docs/SECURITY.md)
+      - name: Secret scan of the git history
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

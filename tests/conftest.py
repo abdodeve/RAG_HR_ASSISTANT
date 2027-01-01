@@ -58,3 +58,80 @@ def sample_pdf(tmp_path):
     document.save(str(path))
     document.close()
     return path
+
+
+# ---------------------------------------------------------------- fakes for the OpenAI client
+# They replace the network so unit tests are fast, free and deterministic.
+
+from types import SimpleNamespace
+
+
+class FakeOpenAI:
+    """Mimics the parts of the `openai` client that we use: embeddings and chat completions.
+
+    `embed(text)` decides the vector of a text; `reply` is what the chat model "says".
+    `calls` records every request so a test can check what was (not) sent.
+    """
+
+    def __init__(self, embed=None, reply="Answer [1]."):
+        self.embed = embed or (lambda text: [float(len(text) % 7 + 1), 1.0, 0.0])
+        self.reply = reply
+        self.calls = {"embeddings": [], "chat": []}
+        self.embeddings = SimpleNamespace(create=self._embeddings_create)
+        self.chat = SimpleNamespace(completions=SimpleNamespace(create=self._chat_create))
+
+    def _embeddings_create(self, model, input):
+        self.calls["embeddings"].append(list(input))
+        # Return items in REVERSED order on purpose: the code must use `index`, not the order.
+        data = [SimpleNamespace(index=i, embedding=self.embed(t)) for i, t in enumerate(input)]
+        return SimpleNamespace(data=data[::-1], usage=SimpleNamespace(total_tokens=len(input) * 10))
+
+    def _chat_create(self, model, messages, **kwargs):
+        self.calls["chat"].append(messages)
+        message = SimpleNamespace(content=self.reply)
+        return SimpleNamespace(
+            choices=[SimpleNamespace(message=message)],
+            usage=SimpleNamespace(prompt_tokens=100, completion_tokens=20),
+        )
+
+
+@pytest.fixture
+def fake_openai():
+    return FakeOpenAI()
+
+
+def make_chunk(file="01_employee_handbook.pdf", section="3. Leave Policy", text="25 days", **extra):
+    """A retrieved chunk as the vector store returns it."""
+    metadata = {
+        "file_name": file,
+        "doc_type": "excel" if file.endswith(".xlsx") else "pdf",
+        "category": "onboarding_people_ops",
+        "title": "Employee Handbook",
+        "section": section,
+        "page_start": 1,
+        "page_end": 1,
+        "row_start": 3,
+        "sensitive": False,
+    }
+    metadata.update(extra)
+    return {"id": f"{file}-{section}", "content": text, "metadata": metadata, "score": 0.8}
+
+
+class FakeStore:
+    """Stands in for VectorStore: returns canned chunks and remembers how it was called."""
+
+    def __init__(self, chunks=None, healthy=True):
+        self.chunks = chunks if chunks is not None else [make_chunk()]
+        self.healthy = healthy
+        self.searches = []
+
+    def search(self, query_vector, k=5, category=None, include_sensitive=False, exact=False):
+        self.searches.append({"k": k, "category": category, "include_sensitive": include_sensitive})
+        visible = [c for c in self.chunks if include_sensitive or not c["metadata"]["sensitive"]]
+        return visible[:k]
+
+    def list_documents(self, include_sensitive=False):
+        return [{"file_name": c["metadata"]["file_name"]} for c in self.chunks]
+
+    def ping(self):
+        return self.healthy

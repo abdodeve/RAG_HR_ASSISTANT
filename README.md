@@ -2,7 +2,7 @@
 
 A **learning project**: build a Retrieval-Augmented Generation (RAG) assistant that answers questions about a fictional company's HR documents (PDFs and Excel files), going from raw data exploration all the way to a production-ready application.
 
-> **Current stage: documentation only.** This repository contains the architecture, plan and folder structure. No application code exists yet. Code is added step by step, when the project owner asks for it.
+> **Current stage: phases 0 to 9 done** (everything except production deployment, phase 10). The pipeline parses, chunks, embeds and loads the documents into PostgreSQL + pgvector, answers questions with citations, is scored by an evaluation set (`docs/EVALUATION.md`), and is served by a secured FastAPI API. Quick start: [docs/SETUP.md](docs/SETUP.md).
 
 ---
 
@@ -84,11 +84,11 @@ Setup steps are in [docs/SETUP.md](docs/SETUP.md) (to be completed as the projec
 |---|---|
 | `README.md` | This overview. |
 | `AGENTS.md` | Rules for AI coding agents working here. |
-| [`docs/`](docs/) | All documentation: [ROADMAP](docs/ROADMAP.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_OVERVIEW](docs/DATA_OVERVIEW.md), [GLOSSARY](docs/GLOSSARY.md), [SETUP](docs/SETUP.md), [DECISIONS](docs/DECISIONS.md), [LEARNING_LOG](docs/LEARNING_LOG.md), [SECURITY](docs/SECURITY.md). |
+| [`docs/`](docs/) | All documentation: [ROADMAP](docs/ROADMAP.md), [ARCHITECTURE](docs/ARCHITECTURE.md), [DATA_OVERVIEW](docs/DATA_OVERVIEW.md), [GLOSSARY](docs/GLOSSARY.md), [SETUP](docs/SETUP.md), [DECISIONS](docs/DECISIONS.md), [LEARNING_LOG](docs/LEARNING_LOG.md), [SECURITY](docs/SECURITY.md), [EVALUATION](docs/EVALUATION.md). |
 | [`knowledge_base/`](knowledge_base/) | The raw PDF/Excel source documents. **Never modified.** |
 | [`data/`](data/) | Generated data: `interim/` (parsed), `processed/` (cleaned + chunks), `samples/` (small committed examples). |
 | [`notebooks/`](notebooks/) | Exploration and learning experiments. |
-| [`src/hr_assistant/`](src/hr_assistant/) | The application package, one sub-folder per pipeline stage (`ingestion`, `parsing`, `cleaning` are implemented; `chunking`, `embeddings`, `vectorstore`, `retrieval`, `generation`, `evaluation`, `api`, `core` come later). `pipeline.py` wires the stages together. |
+| [`src/hr_assistant/`](src/hr_assistant/) | The application package, one sub-folder per pipeline stage (all stages implemented). `pipeline.py` wires the stages together. |
 | [`tests/`](tests/) | `unit/` and `integration/` tests. |
 | [`evaluation/`](evaluation/) | Question datasets and evaluation run results. |
 | [`scripts/`](scripts/) | Small command-line helpers. |
