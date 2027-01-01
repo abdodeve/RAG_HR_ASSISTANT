@@ -93,6 +93,36 @@ Verified on Windows 11 (PowerShell) during Phase 0.
     ask the same question twice. Each question is independent (the API has no memory). The API URL
     defaults to `API_URL` in `.env` (http://127.0.0.1:8000).
 
+## Running the app (after the one-time setup)
+
+Two programs, two terminals, both from the repository root. The frontend needs the backend.
+
+| | Command | Address | Stop |
+|---|---|---|---|
+| **Database** (once per boot) | `docker compose -f deploy/docker/docker-compose.yml --env-file .env up -d db`, or your local PostgreSQL with pgvector | port `POSTGRES_PORT` | `docker compose -f deploy/docker/docker-compose.yml down` |
+| **Backend** (FastAPI) | `uv run uvicorn hr_assistant.api.app:create_app --factory --port 8000` | http://127.0.0.1:8000 (`/health`, `/docs`) | `Ctrl+C` |
+| **Frontend** (Streamlit test screen) | `uv run streamlit run src/hr_assistant/ui/streamlit_app.py` | http://localhost:8501 | `Ctrl+C` |
+
+**Getting the API keys.** They are not issued by anyone: you invent them. Generate two random strings
+(`python -c "import secrets; print(secrets.token_urlsafe(32))"`, twice) and put them in `.env` as
+`API_KEYS=<key1>:hr,<key2>:employee` (no spaces, comma between entries). `hr` may read sensitive
+documents such as salaries; `employee` may not. Keep them private; to rotate one, edit `.env` and restart
+the backend.
+
+**What reads what.**
+- The backend reads `.env` at startup, so restart it after any change (keys, models, database).
+- The frontend reads the same `API_KEYS` from `.env`, so you never paste a key into the page. The API address
+  comes from `API_URL` (default `http://127.0.0.1:8000`) and can also be changed in the sidebar.
+- With no keys in `.env` the frontend shows a warning and no chat box; the backend refuses every request.
+
+**Quick checks when something does not work**
+- Sidebar says "API not reachable": the backend is not running (or not on that address). Start terminal 1.
+- `401 unauthorized`: the key is not in the backend's `API_KEYS`; restart the backend after editing `.env`.
+- `429 rate_limited`: more than 30 requests per minute for one key (`RATE_LIMIT_PER_MINUTE`).
+- `/health` says `"database": false`: the database is not running or `.env` points to the wrong host/port/password.
+- Always "I don't know": the database may be empty; run `uv run python scripts/load_vectorstore.py`.
+- A port is busy: add `--port 8001` (backend) or `--server.port 8502` (frontend), and update `API_URL` or the sidebar.
+
 ## Adding a dependency
 
 ```

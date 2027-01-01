@@ -78,7 +78,36 @@ To follow along you will need:
 
 Setup steps are in [docs/SETUP.md](docs/SETUP.md) (to be completed as the project progresses). Secrets go in a local `.env` file (template: [`.env.example`](.env.example)), never in git.
 
-## 6. Repository map
+## 6. Running the application
+
+The application has two parts you start yourself: the **backend** (the FastAPI service that does all the work) and, optionally, the **frontend** (a small Streamlit chat screen used to test the backend by hand). Full one-time setup, with explanations: [docs/SETUP.md](docs/SETUP.md). Commands below are run from the repository root.
+
+**Once (first time only)**
+```
+uv sync                                             # install dependencies
+cp .env.example .env                                # then edit .env (see below)
+uv run python scripts/build_interim.py              # parse and clean the documents
+uv run python scripts/build_chunks.py               # split them into chunks
+# start PostgreSQL + pgvector (docs/SETUP.md step 8), then:
+uv run python scripts/load_vectorstore.py           # embed the chunks and load the database
+```
+In `.env` set at least `OPENROUTER_API_KEY`, `CHAT_MODEL`, `POSTGRES_PASSWORD` (and `POSTGRES_PORT` if 5432 is taken), and the API keys: `API_KEYS=<key1>:hr,<key2>:employee`. You invent the keys: generate each one with `python -c "import secrets; print(secrets.token_urlsafe(32))"`. The role after the colon decides access: `hr` can read salary data, `employee` cannot (see [Access by role](docs/SECURITY.md#access-by-role) for the exact list).
+
+**Every time: backend (terminal 1)**
+```
+uv run uvicorn hr_assistant.api.app:create_app --factory --port 8000
+```
+Check it: http://127.0.0.1:8000/health should answer `{"status":"ok","database":true}`. Interactive API documentation: http://127.0.0.1:8000/docs (click **Authorize** and paste a key). Restart it after changing `.env`.
+
+**Every time: frontend test screen (terminal 2)**
+```
+uv run streamlit run src/hr_assistant/ui/streamlit_app.py
+```
+Open http://localhost:8501. The screen reads the keys from `.env` itself (you do not paste them), calls the backend, and lets you switch between the `employee` and `hr` role in the sidebar. It shows each answer with its sources and a Details box. It only works while the backend is running. Stop either program with `Ctrl+C` in its terminal.
+
+**No frontend? Ask from the terminal instead:** `uv run python scripts/ask.py "How many days of annual leave do I get?"` (add `--hr` for sensitive documents, `--debug` to see retrieved chunks).
+
+## 7. Repository map
 
 | Path | Purpose |
 |---|---|
@@ -97,7 +126,7 @@ Setup steps are in [docs/SETUP.md](docs/SETUP.md) (to be completed as the projec
 
 Every empty directory has its own `README.md` explaining what will go there.
 
-## 7. How the project will evolve
+## 8. How the project will evolve
 
 The journey is split into 11 phases (full detail in [docs/ROADMAP.md](docs/ROADMAP.md)):
 
@@ -110,10 +139,10 @@ Rules of the game:
 - **Measure before optimizing**: evaluation (phase 7) guides later improvements.
 - Notebooks for discovery, `src/` for code that is kept.
 
-## 8. Working with AI coding agents
+## 9. Working with AI coding agents
 
 Read [AGENTS.md](AGENTS.md). In short: agents must not write application code until asked, and must explain what they do in a beginner-friendly way.
 
-## 9. License
+## 10. License
 
 See [LICENSE](LICENSE). The sample HR data originates from a separate open-source project; check its license before redistributing.
