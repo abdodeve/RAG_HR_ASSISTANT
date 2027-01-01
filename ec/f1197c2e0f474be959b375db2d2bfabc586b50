@@ -1,0 +1,21 @@
+src/hr_assistant/ui/client.py
+  s_e09d1c1bb1746f::t_7f6c95c39cc693 44,96
+tests/unit/ui/test_ui_client.py
+  s_e09d1c1bb1746f::t_7f6c95c39cc693 139-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ecf1197c2e0f474be959b375db2d2bfabc586b50",
+  "prompts": {},
+  "sessions": {
+    "s_e09d1c1bb1746f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a20f94a5-8064-4447-a790-a6a4e17c3841",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "abdodeve <abdelhadi.barz@gmail.com>"
+    }
+  }
+}
