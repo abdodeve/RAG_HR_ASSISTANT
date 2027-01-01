@@ -11,4 +11,4 @@ The screen imports none of the retrieval or generation code: it tests the real A
 
 Run (two terminals): see `docs/SETUP.md`.
 
-> Status: client implemented; screen in progress.
+> Status: implemented.

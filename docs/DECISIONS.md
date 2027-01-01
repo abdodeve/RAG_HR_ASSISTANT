@@ -103,6 +103,12 @@ Accepted risk: `pip-audit` reports one Pillow vulnerability (CVE-2026-137940) wi
 Alternatives considered: LangSmith / OpenTelemetry tracing (not needed for one service; JSON logs plus `/metrics` answer the same questions for now).
 Consequences: See `docs/SECURITY.md` for the checklist and what is still open.
 
+## D-015: Streamlit test screen that calls the API (2027-01-01) · Status: accepted
+Context: The owner wanted a chat screen, only for testing by hand. `AGENTS.md` asks for a logged decision before adding a front-end framework. Spec: `docs/superpowers/specs/2027-01-01-streamlit-test-ui-design.md`.
+Decision: A Streamlit app (`src/hr_assistant/ui/streamlit_app.py`) that talks to the running FastAPI service over HTTP (`POST /ask`, `GET /health`) through `hr_assistant/ui/client.py`. It imports none of the retrieval or generation code. API keys are read on the server side from `.env` (`API_KEYS`) and never put in the page. The sidebar switches between the `employee` and `hr` roles. Each answer shows its cited sources and a "Details" box (request ID, role, refused flag, latency). Streamlit is in the dev dependency group (it is a testing tool; CI installs dev, so the UI tests run there); `httpx` became a runtime dependency.
+Alternatives considered: Gradio (as easy, less flexible for sources and details); React/Vue/plain JavaScript (needs Node and CORS, and the API key would sit in the browser); Streamlit importing `ask()` directly (simpler, but it would test the RAG code and skip the API, which is the point of the screen).
+Consequences: The screen shows only the chunks the answer cites, because showing every retrieved chunk would need an API change. The API has no conversation memory, so the chat history is display only. Not meant for other users: no login, no HTTPS. The UI is tested in-process with Streamlit's `AppTest` and a fake client (no server, no browser).
+
 ## Pending decisions
 - Excel handling strategy: initial choice D-004; the Phase 7 baseline (4 of 4 Excel questions retrieved, see `docs/EVALUATION.md`) says keep it, re-check if aggregate questions are added
 - Compare embedding models with the evaluation set (D-008)

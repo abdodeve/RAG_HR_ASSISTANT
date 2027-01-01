@@ -2,7 +2,7 @@
 
 A **learning project**: build a Retrieval-Augmented Generation (RAG) assistant that answers questions about a fictional company's HR documents (PDFs and Excel files), going from raw data exploration all the way to a production-ready application.
 
-> **Current stage: phases 0 to 9 done** (everything except production deployment, phase 10). The pipeline parses, chunks, embeds and loads the documents into PostgreSQL + pgvector, answers questions with citations, is scored by an evaluation set (`docs/EVALUATION.md`), and is served by a secured FastAPI API. Quick start: [docs/SETUP.md](docs/SETUP.md).
+> **Current stage: phases 0 to 9 done** (everything except production deployment, phase 10). The pipeline parses, chunks, embeds and loads the documents into PostgreSQL + pgvector, answers questions with citations, is scored by an evaluation set (`docs/EVALUATION.md`), and is served by a secured FastAPI API. A small Streamlit chat screen for manual testing is in `src/hr_assistant/ui/`. Quick start: [docs/SETUP.md](docs/SETUP.md).
 
 ---
 

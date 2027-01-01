@@ -76,3 +76,6 @@ Plain-language definitions. Add new terms as they appear.
 | **Structured logging** | Logs written as JSON, one object per line, so they can be searched and counted. |
 | **Fake / test double** | A stand-in object (here a fake OpenAI client) that makes tests fast, free and repeatable. |
 | **CI** | Continuous integration: a server that runs lint and tests on every push. |
+| **Streamlit** | A Python library that turns a script into a web page. Here it is the test chat screen (`src/hr_assistant/ui/`). |
+| **Session state** | Streamlit's per-browser-tab memory. The chat history lives there, and it is lost when the page is reloaded. |
+| **AppTest** | Streamlit's test helper: it runs an app in-process with no browser, lets a test type into widgets and read what was drawn. |

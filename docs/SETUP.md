@@ -84,6 +84,14 @@ Verified on Windows 11 (PowerShell) during Phase 0.
          -d '{"question": "How many days a week can I work remotely?"}'
     ```
     Interactive documentation: http://127.0.0.1:8000/docs (click "Authorize" and paste a key).
+13. Chat screen for testing (optional). It needs the API from step 12 running, and the same
+    `API_KEYS` in `.env`. In a second terminal:
+    ```
+    uv run streamlit run src/hr_assistant/ui/streamlit_app.py
+    ```
+    Open http://localhost:8501. Use the sidebar to switch between the `employee` and `hr` role and
+    ask the same question twice. Each question is independent (the API has no memory). The API URL
+    defaults to `API_URL` in `.env` (http://127.0.0.1:8000).
 
 ## Adding a dependency
 

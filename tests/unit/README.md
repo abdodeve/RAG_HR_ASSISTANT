@@ -14,6 +14,7 @@ Fast tests for single functions, no network or database. The sub-folders mirror 
 | `generation/` | prompt shape, citations, refusals, labels |
 | `evaluation/` | metrics, judge parsing, question parsing |
 | `api/` | the real FastAPI app with fakes: auth, roles, validation, rate limit, logs, errors |
+| `ui/` | the API client (fake HTTP transport) and the Streamlit screen (AppTest with a fake client) |
 | `test_security.py` | no committed secrets, `.env.example` complete, DB port on localhost |
 | `test_pipeline.py` | parse + clean + metadata + save, and chunking + manifest, on a tiny generated knowledge base |
 | `test_samples.py` | the committed examples in `data/samples/` |
