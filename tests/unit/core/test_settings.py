@@ -31,3 +31,7 @@ def test_secrets_are_not_printed():
     assert "sk-secret" not in repr(settings)
     assert "pw" not in repr(settings).replace("postgres_password", "")
     assert "'k'" not in repr(settings)
+
+
+def test_api_url_has_a_local_default():
+    assert Settings().api_url == "http://127.0.0.1:8000"

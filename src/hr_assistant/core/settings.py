@@ -33,6 +33,7 @@ class Settings:
     postgres_password: str = field(default="", repr=False)
     api_keys: dict = field(default_factory=dict, repr=False)  # {"key": "role"}
     rate_limit_per_minute: int = 30
+    api_url: str = "http://127.0.0.1:8000"  # where the Streamlit test screen finds the API
     top_k: int = 5
     min_score: float = 0.0  # chunks less similar than this are ignored (0 = keep everything)
 
@@ -75,6 +76,7 @@ def load_settings() -> Settings:
         postgres_password=env.get("POSTGRES_PASSWORD", ""),
         api_keys=parse_api_keys(env.get("API_KEYS", "")),
         rate_limit_per_minute=int(env.get("RATE_LIMIT_PER_MINUTE") or 30),
+        api_url=env.get("API_URL") or Settings.api_url,
         top_k=int(env.get("TOP_K") or Settings.top_k),
         min_score=float(env.get("MIN_SCORE") or Settings.min_score),
     )
