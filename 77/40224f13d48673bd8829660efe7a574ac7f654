@@ -1,0 +1,35 @@
+docs/SETUP.md
+  s_e09d1c1bb1746f::t_7928f7fc78e41e 96-125
+README.md
+  s_e09d1c1bb1746f::t_7928f7fc78e41e 81-93,95-110,129,142,146
+  s_1739144552b7f0::t_274a096a3e0746 94
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7740224f13d48673bd8829660efe7a574ac7f654",
+  "prompts": {},
+  "humans": {
+    "h_58c2ad36247619": {
+      "author": "abdodeve <abdelhadi.barz@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_1739144552b7f0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ad1b406b-d80d-4730-b5d4-1bf68bdd9855",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "abdodeve <abdelhadi.barz@gmail.com>"
+    },
+    "s_e09d1c1bb1746f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a20f94a5-8064-4447-a790-a6a4e17c3841",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "abdodeve <abdelhadi.barz@gmail.com>"
+    }
+  }
+}
