@@ -1,0 +1,37 @@
+tests/unit/core/test_settings.py
+  s_e09d1c1bb1746f::t_58774b82ca993f 34-37
+src/hr_assistant/ui/README.md
+  s_e09d1c1bb1746f::t_2bc9e4c956c693 1-14
+docs/superpowers/plans/2027-01-01-streamlit-test-ui.md
+  s_e09d1c1bb1746f::t_3b42ebcda955b4 1-118
+.env.example
+  s_e09d1c1bb1746f::t_2bc9e4c956c693 27-28
+src/hr_assistant/ui/client.py
+  s_e09d1c1bb1746f::t_2bc9e4c956c693 1-105
+src/hr_assistant/core/settings.py
+  s_e09d1c1bb1746f::t_2bc9e4c956c693 36,79
+pyproject.toml
+  s_e09d1c1bb1746f::t_5f7310a2ac42c9 8,27
+docs/superpowers/specs/2027-01-01-streamlit-test-ui-design.md
+  s_e09d1c1bb1746f::t_0912b555ff5109 1-34
+tests/unit/ui/test_ui_client.py
+  s_e09d1c1bb1746f::t_19b029abe984c4 1-138
+uv.lock
+  s_e09d1c1bb1746f::t_3879485c1e5e7b 22-37,87-95,608,627,634,653,799-807,820-831,965-992,1119-1246,1419-1427,2206-2262,2423-2436,2571-2579,2723-2737,2778-3042,3113-3142,3428-3478
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "5dea516cc16bc370d16d9647b73e6a17067821ac",
+  "prompts": {},
+  "sessions": {
+    "s_e09d1c1bb1746f": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "a20f94a5-8064-4447-a790-a6a4e17c3841",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "abdodeve <abdelhadi.barz@gmail.com>"
+    }
+  }
+}
