@@ -8,12 +8,12 @@ The journey from raw PDF/Excel files to a production RAG service. Each phase has
 | 1 | Data inspection | ✅ |
 | 2 | Document parsing and cleaning | ✅ |
 | 3 | Chunking | ✅ |
-| 4 | Embeddings | ⬜ |
-| 5 | Vector storage (PostgreSQL + pgvector) | ⬜ |
-| 6 | Retrieval and answer generation | ⬜ |
-| 7 | Evaluation | ⬜ |
-| 8 | API development (FastAPI) | ⬜ |
-| 9 | Testing, monitoring, security | ⬜ |
+| 4 | Embeddings | ✅ |
+| 5 | Vector storage (PostgreSQL + pgvector) | ✅ |
+| 6 | Retrieval and answer generation | ✅ |
+| 7 | Evaluation | ✅ |
+| 8 | API development (FastAPI) | ✅ |
+| 9 | Testing, monitoring, security | ✅ |
 | 10 | Production deployment | ⬜ |
 
 (Documentation and architecture, the current stage, is complete once this repo is reviewed.)

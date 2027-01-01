@@ -130,3 +130,11 @@ def build_chunks(
         newline="\n",
     )
     return results
+
+
+def read_processed_chunks(processed_dir: Path = DEFAULT_PROCESSED_DIR) -> list[dict]:
+    """All chunks of data/processed/ in a stable order (by file name, then reading order)."""
+    files = sorted(p for p in Path(processed_dir).glob("*.json") if p.name != "manifest.json")
+    if not files:
+        raise FileNotFoundError(f"No chunk files in {processed_dir}. Run build_chunks first.")
+    return [chunk for f in files for chunk in json.loads(f.read_text(encoding="utf-8"))]
