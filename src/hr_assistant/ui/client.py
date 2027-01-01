@@ -41,7 +41,7 @@ def ask_api(
             response = client.post(
                 f"{base_url.rstrip('/')}/ask", json=body, headers={"X-API-Key": api_key}
             )
-    except httpx.HTTPError as error:
+    except (httpx.HTTPError, httpx.InvalidURL) as error:
         return ApiReply(
             ok=False,
             error_code="unreachable",
@@ -93,7 +93,7 @@ def check_health(
     try:
         with httpx.Client(transport=transport, timeout=timeout) as client:
             return client.get(f"{base_url.rstrip('/')}/health").status_code == 200
-    except httpx.HTTPError:
+    except (httpx.HTTPError, httpx.InvalidURL):
         return False
 
 

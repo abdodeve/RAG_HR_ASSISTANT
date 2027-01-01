@@ -136,3 +136,10 @@ def test_check_health():
 def test_pick_keys_takes_the_first_key_per_role():
     assert pick_keys({"a": "hr", "b": "employee", "c": "hr"}) == {"hr": "a", "employee": "b"}
     assert pick_keys({}) == {}
+
+
+def test_a_malformed_api_url_is_an_error_reply_not_a_crash():
+    reply = ask_api("http://[::1", "k", "hi there")
+
+    assert not reply.ok and reply.error_code == "unreachable"
+    assert check_health("http://[::1") is False
