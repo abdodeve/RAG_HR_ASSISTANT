@@ -32,6 +32,13 @@ def test_prompt_numbers_the_excerpts_and_wraps_question_and_context_as_data():
     assert "<question>\nHow many days?\n</question>" in user["content"]
 
 
+def test_prompt_lets_the_assistant_describe_itself_and_suggest_questions():
+    system, _ = build_messages("What can you do?", [make_chunk()])
+
+    assert "<about_me>" in system["content"] and "Example questions:" in system["content"]
+    assert "{ABOUT_ME}" not in system["content"]  # the f-string really filled it in
+
+
 def test_answer_cites_only_the_chunks_it_mentions_and_ignores_bad_numbers():
     chunks = [make_chunk(section="A"), make_chunk(section="B"), make_chunk(section="C")]
 

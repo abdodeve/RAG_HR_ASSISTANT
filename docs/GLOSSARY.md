@@ -63,6 +63,7 @@ Plain-language definitions. Add new terms as they appear.
 | **Retriever** | The part that turns a question into the most relevant chunks. |
 | **Grounding** | Forcing an answer to come from the retrieved documents, with citations, instead of from the model's memory. |
 | **Hallucination** | A fluent answer that is not supported by the documents. |
+| **System prompt** | The fixed instructions at the start of every LLM call (rules, answer format, refusal sentence). It changes behavior without changing code, but the model may not always obey it. |
 | **Prompt injection** | Text (in a question or a document) that tries to give the LLM new instructions. Reduced by treating it as data; never fully removed. |
 | **Reasoning model** | A chat model that "thinks" in hidden tokens before answering. Those tokens count against `max_tokens`. |
 | **Hit rate (recall@k)** | Share of questions for which a correct source appears in the top k results. |
@@ -70,7 +71,7 @@ Plain-language definitions. Add new terms as they appear.
 | **Faithfulness** | Whether every claim of an answer is supported by the retrieved text. |
 | **LLM-as-judge** | Using a model to grade answers. Cheap and fast, but imperfect: use it to compare runs and read the failures yourself. |
 | **Regression gate** | A check that fails when a score drops below a threshold, so a change cannot silently make things worse. |
-| **API key / role** | A secret sent in the `X-API-Key` header. Its role (`employee`, `hr`) decides what the caller may see. |
+| **API key / role** | A secret sent in the `X-API-Key` header. Its role (`employee`, `hr`) decides what the caller may see (see `docs/SECURITY.md`, Access by role). |
 | **Rate limiting** | Refusing callers who send too many requests per minute (HTTP 429). |
 | **Request ID** | A unique ID on a request, repeated in the response and every log line, so one request can be followed through the logs. |
 | **Structured logging** | Logs written as JSON, one object per line, so they can be searched and counted. |

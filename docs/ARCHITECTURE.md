@@ -43,7 +43,7 @@ The same embedding model must be used in both flows; otherwise vectors are not c
 | Embeddings | `hr_assistant.embeddings` | Call OpenRouter in batches, retry, cache. |
 | Vector store | `hr_assistant.vectorstore` | Schema, upsert, similarity search in pgvector. |
 | Retrieval | `hr_assistant.retrieval` | Question → relevant chunks (filters, optional hybrid/re-rank). |
-| Generation | `hr_assistant.generation` | Prompts, LLM call, citations, refusal behavior. |
+| Generation | `hr_assistant.generation` | Prompts, LLM call, citations, refusal behavior, Markdown answer format, self-description (`ABOUT_ME`). |
 | Evaluation | `hr_assistant.evaluation` | Metrics over the question set. |
 | API | `hr_assistant.api` | HTTP endpoints, validation, auth, errors. |
 | Core | `hr_assistant.core` | Settings, logging, shared types. |
