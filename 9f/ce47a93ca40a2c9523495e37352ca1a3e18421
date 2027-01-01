@@ -1,0 +1,41 @@
+docs/SECURITY.md
+  s_1739144552b7f0::t_274a096a3e0746 20-45,47
+  s_1739144552b7f0::t_42788f0ead1938 46
+  s_1739144552b7f0::t_c8873b772208a1 55
+docs/DECISIONS.md
+  s_1739144552b7f0::t_c8873b772208a1 112-117
+src/hr_assistant/generation/README.md
+  s_1739144552b7f0::t_c8873b772208a1 5-7
+tests/unit/generation/test_answer.py
+  s_1739144552b7f0::t_c6d310e1b83a35 35-41
+src/hr_assistant/generation/answer.py
+  s_1739144552b7f0::t_425425848c28fc 59-66
+  s_1739144552b7f0::t_939ea50a864c71 55-58
+  s_1739144552b7f0::t_cd62bbaa9c9eac 23-43
+docs/GLOSSARY.md
+  s_1739144552b7f0::t_c8873b772208a1 66
+  s_1739144552b7f0::t_274a096a3e0746 74
+docs/ARCHITECTURE.md
+  s_1739144552b7f0::t_c8873b772208a1 46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "9fce47a93ca40a2c9523495e37352ca1a3e18421",
+  "prompts": {},
+  "humans": {
+    "h_58c2ad36247619": {
+      "author": "abdodeve <abdelhadi.barz@gmail.com>"
+    }
+  },
+  "sessions": {
+    "s_1739144552b7f0": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "ad1b406b-d80d-4730-b5d4-1bf68bdd9855",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "abdodeve <abdelhadi.barz@gmail.com>"
+    }
+  }
+}
